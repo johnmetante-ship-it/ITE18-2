@@ -12,9 +12,9 @@ function loadPersisted() {
   }
 }
 
-function persistMarketplace(userListings, purchases) {
+function persistMarketplace(userListings, purchases, cart) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ userListings, purchases }))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ userListings, purchases, cart }))
   } catch {
     /* storage may be unavailable */
   }
@@ -41,6 +41,11 @@ export const useMarketplaceStore = defineStore('marketplace', () => {
   const persisted = loadPersisted()
   const userListings = ref(Array.isArray(persisted.userListings) ? persisted.userListings : [])
   const purchases = ref(Array.isArray(persisted.purchases) ? persisted.purchases : [])
+  const cart = ref(Array.isArray(persisted.cart) ? persisted.cart : [])
+
+  const cartCount = computed(() => cart.value.reduce((sum, line) => sum + line.quantity, 0))
+  const cartTotal = computed(() => cart.value.reduce((sum, line) => sum + line.price * line.quantity, 0))
+
   const activeCategory = ref('All')
 
   const all = computed(() => [...userListings.value, ...listings.value])
@@ -71,7 +76,7 @@ export const useMarketplaceStore = defineStore('marketplace', () => {
       seller: item.seller,
       purchasedAt: new Date().toISOString(),
     })
-    persistMarketplace(userListings.value, purchases.value)
+    persistMarketplace(userListings.value, purchases.value, cart.value)
     return true
   }
 
@@ -95,7 +100,7 @@ export const useMarketplaceStore = defineStore('marketplace', () => {
         avatar: u.avatar || '',
       },
     })
-    persistMarketplace(userListings.value, purchases.value)
+    persistMarketplace(userListings.value, purchases.value, cart.value)
   }
 
   function seedDemoListing(seller) {
@@ -116,20 +121,21 @@ export const useMarketplaceStore = defineStore('marketplace', () => {
         avatar: seller.avatar,
       },
     })
-    persistMarketplace(userListings.value, purchases.value)
+    persistMarketplace(userListings.value, purchases.value, cart.value)
   }
 
   function unlistItem(id) {
     const index = userListings.value.findIndex((x) => x.id === id)
     if (index === -1) return false
     userListings.value.splice(index, 1)
-    persistMarketplace(userListings.value, purchases.value)
+    persistMarketplace(userListings.value, purchases.value, cart.value)
     return true
   }
 
   function clearMarketplaceData() {
     userListings.value = []
     purchases.value = []
+    cart.value = []
     activeCategory.value = 'All'
     try {
       localStorage.removeItem(STORAGE_KEY)
@@ -138,10 +144,79 @@ export const useMarketplaceStore = defineStore('marketplace', () => {
     }
   }
 
+  function addToCart(id) {
+    const item = findItem(id)
+    if (!item || item.stock <= 0) return false
+    const existing = cart.value.find((line) => line.itemId === id)
+    if (existing) {
+      if (existing.quantity >= item.stock) return false
+      existing.quantity += 1
+    } else {
+      cart.value.push({
+        itemId: id,
+        name: item.name,
+        price: item.price,
+        img: item.img,
+        seller: item.seller,
+        quantity: 1,
+      })
+    }
+    persistMarketplace(userListings.value, purchases.value, cart.value)
+    return true
+  }
+
+  function setCartQuantity(id, quantity) {
+    const line = cart.value.find((entry) => entry.itemId === id)
+    const item = findItem(id)
+    if (!line || !item) return false
+    const next = Math.max(1, Math.min(Number(quantity) || 1, item.stock))
+    line.quantity = next
+    persistMarketplace(userListings.value, purchases.value, cart.value)
+    return true
+  }
+
+  function removeFromCart(id) {
+    const index = cart.value.findIndex((line) => line.itemId === id)
+    if (index === -1) return false
+    cart.value.splice(index, 1)
+    persistMarketplace(userListings.value, purchases.value, cart.value)
+    return true
+  }
+
+  function checkoutCart(receiver = null) {
+    if (!cart.value.length) return false
+    cart.value.forEach((line) => {
+      const item = findItem(line.itemId)
+      if (!item) return
+      const quantity = Math.min(line.quantity, item.stock)
+      item.stock -= quantity
+      for (let i = 0; i < quantity; i++) {
+        purchases.value.unshift({
+          id: 'p' + Date.now() + Math.random().toString(36).slice(2, 7),
+          name: item.name,
+          price: item.price,
+          img: item.img,
+          seller: item.seller,
+          receiver: receiver ? {
+            name: String(receiver.name || '').trim(),
+            phone: String(receiver.phone || '').trim(),
+            address: String(receiver.address || '').trim(),
+          } : null,
+          paymentMethod: 'Cash on Delivery (COD)',
+          purchasedAt: new Date().toISOString(),
+        })
+      }
+    })
+    cart.value = []
+    persistMarketplace(userListings.value, purchases.value, cart.value)
+    return true
+  }
+
   return {
     listings,
     userListings,
     purchases,
+    cart,
     activeCategory,
     all,
     categories,
@@ -152,5 +227,11 @@ export const useMarketplaceStore = defineStore('marketplace', () => {
     seedDemoListing,
     unlistItem,
     clearMarketplaceData,
+    addToCart,
+    setCartQuantity,
+    removeFromCart,
+    checkoutCart,
+    cartCount,
+    cartTotal,
   }
 })

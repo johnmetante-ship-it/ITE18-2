@@ -67,6 +67,11 @@ const signOutConfirmation = ref(false)
 const placeForm = reactive({ name: '', category: 'Nature', location: '', description: '', activities: '', includes: '', host: '', price: '', img: '' })
 const placeError = ref('')
 
+// Mobile checkout review
+const mobileCheckoutReview = ref(false)
+const mobileCheckoutError = ref('')
+const mobileReceiver = reactive({ name: '', phone: '', address: '', payment: 'Cash on Delivery (COD)' })
+
 function refresh() {
   requestAnimationFrame(() => window.lucide?.createIcons?.())
 }
@@ -248,6 +253,44 @@ function submitPlaceListing() {
   const place = store.listPlace(placeForm)
   openDetail(place.id)
   store.toast('Your place is now listed!')
+}
+
+function addToCart(id) {
+  if (market.addToCart(id)) store.toast('Added to your cart')
+  else store.toast('That item is unavailable or already at its stock limit.')
+}
+
+function updateCartQuantity(id, event) {
+  market.setCartQuantity(id, event.target.value)
+}
+
+function removeFromCart(id) {
+  if (market.removeFromCart(id)) store.toast('Item removed from cart')
+}
+
+function checkoutCart() {
+  openMobileCheckoutReview()
+}
+
+function openMobileCheckoutReview() {
+  mobileReceiver.name = auth.user?.name || ''
+  mobileReceiver.phone = auth.user?.phone || ''
+  mobileReceiver.address = auth.user?.address || ''
+  mobileReceiver.payment = 'Cash on Delivery (COD)'
+  mobileCheckoutError.value = ''
+  mobileCheckoutReview.value = true
+}
+
+function confirmMobileCheckout() {
+  if (!mobileReceiver.name.trim() || !mobileReceiver.phone.trim() || !mobileReceiver.address.trim()) {
+    mobileCheckoutError.value = 'Receiver name, contact number, and address are required.'
+    return
+  }
+  if (market.checkoutCart(mobileReceiver)) {
+    mobileCheckoutReview.value = false
+    view.value = 'market'
+    store.toast('Order placed successfully')
+  }
 }
 
 onMounted(refresh)
@@ -443,7 +486,10 @@ onMounted(refresh)
         <div v-show="view === 'market'" class="px-5">
           <div class="flex items-center justify-between gap-3">
             <h3 class="font-['Fraunces'] text-2xl font-bold text-blue-950">Marketplace</h3>
-            <button type="button" class="rounded-full px-3 py-2 text-xs font-extrabold" style="background: #264ab3; color: #fff" @click="view = 'list'">List item</button>
+            <div class="flex items-center gap-2">
+              <button type="button" class="rounded-full border border-slate-200 px-3 py-2 text-xs font-extrabold text-blue-800" @click="view = 'cart'">Cart {{ market.cartCount ? `(${market.cartCount})` : '' }}</button>
+              <button type="button" class="rounded-full px-3 py-2 text-xs font-extrabold" style="background: #264ab3; color: #fff" @click="view = 'list'">List item</button>
+            </div>
           </div>
           <div class="mt-4 space-y-3">
             <div v-for="item in market.all" :key="item.id" class="rounded-2xl border border-slate-100 p-3 flex gap-3 shadow-sm">
@@ -454,7 +500,7 @@ onMounted(refresh)
                 <small class="block text-xs font-bold text-blue-900">₱{{ item.price }} · {{ item.stock > 0 ? `${item.stock} left` : 'Sold out' }}</small>
                 <button type="button" class="mt-1 text-xs font-extrabold text-blue-800" @click="viewSeller(item.seller)">View seller info</button>
               </span>
-              <button type="button" class="shrink-0 rounded-lg px-3 py-2 text-xs font-extrabold" :disabled="item.stock <= 0" :class="item.stock > 0 ? '' : 'opacity-50'" style="background: #264ab3; color: #fff" @click="buyNow(item.id)">Buy</button>
+              <button type="button" class="shrink-0 rounded-lg px-3 py-2 text-xs font-extrabold" :disabled="item.stock <= 0" :class="item.stock > 0 ? '' : 'opacity-50'" style="background: #264ab3; color: #fff" @click="addToCart(item.id)">Add to cart</button>
             </div>
           </div>
         </div>
