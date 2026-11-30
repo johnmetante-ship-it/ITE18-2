@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
+import { useAuthStore } from './auth'
 
 export const useBookingStore = defineStore('booking', () => {
   const PLACE_STORAGE_KEY = 'agrisuroy.placeListings'
@@ -100,6 +101,8 @@ export const useBookingStore = defineStore('booking', () => {
   }
 
   function listPlace(data) {
+    const auth = useAuthStore()
+    const u = auth.user || {}
     const place = {
       id: 'place-' + Date.now(),
       name: String(data.name || '').trim(),
@@ -111,6 +114,14 @@ export const useBookingStore = defineStore('booking', () => {
       includes: String(data.includes || '').trim(),
       host: String(data.host || '').trim(),
       price: `from ₱${Number(data.price) || 0} / guest`,
+      owner: {
+        name: u.name || 'You',
+        accountType: u.accountType || 'Personal',
+        email: u.email || '',
+        phone: u.phone || '',
+        address: u.address || '',
+        avatar: u.avatar || '',
+      },
     }
 
     const existingPersisted = destinations.value.filter((d) => d.id.startsWith('place-'))

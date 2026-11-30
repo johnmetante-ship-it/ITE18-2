@@ -551,6 +551,23 @@ onMounted(refresh)
           <div class="mt-3 rounded-xl border border-lime-200 bg-lime-50 p-3">
             <p class="text-xs font-extrabold uppercase text-lime-700" style="color: #6f9d10">Host &amp; community</p>
             <p class="mt-1 text-sm text-slate-700">{{ current.host }}</p>
+
+            <div v-if="current.owner" class="mt-3 border-t border-lime-200 pt-3">
+              <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">Listed by</p>
+              <div class="mt-2 flex items-center gap-3">
+                <img v-if="current.owner.avatar" :src="current.owner.avatar" class="h-9 w-9 rounded-full object-cover" alt="Listing owner photo">
+                <div v-else class="grid h-9 w-9 place-items-center rounded-full bg-blue-800 text-sm font-extrabold text-white">{{ (current.owner.name || '?').charAt(0).toUpperCase() }}</div>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-blue-950">{{ current.owner.name }}</p>
+                  <p class="text-xs font-bold text-slate-500">{{ current.owner.accountType }}</p>
+                </div>
+              </div>
+              <dl class="mt-3 space-y-2">
+                <div><dt class="text-[10px] font-extrabold uppercase text-slate-500">Email</dt><dd class="break-words text-xs font-bold text-slate-700">{{ current.owner.email || 'Not provided' }}</dd></div>
+                <div><dt class="text-[10px] font-extrabold uppercase text-slate-500">Phone</dt><dd class="text-xs font-bold text-slate-700">{{ current.owner.phone || 'Not provided' }}</dd></div>
+                <div><dt class="text-[10px] font-extrabold uppercase text-slate-500">Address</dt><dd class="text-xs font-bold text-slate-700">{{ current.owner.address || 'Not provided' }}</dd></div>
+              </dl>
+            </div>
           </div>
 
           <div class="mt-4 flex items-center justify-between gap-3">
