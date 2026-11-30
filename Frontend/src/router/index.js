@@ -14,6 +14,7 @@ const routes = [
   { path: '/home', name: 'home', component: () => import('../views/HomeView.vue'), meta: { requiresAuth: true } },
   { path: '/explore', name: 'explore', component: () => import('../views/ExploreView.vue'), meta: { requiresAuth: true } },
   { path: '/detail/:id', name: 'detail', component: () => import('../views/DetailView.vue'), meta: { requiresAuth: true } },
+  { path: '/places/list', name: 'place-list', component: () => import('../views/ListPlaceView.vue'), meta: { requiresAuth: true } },
   { path: '/booking', name: 'booking', component: () => import('../views/BookingView.vue'), meta: { requiresAuth: true } },
   { path: '/confirmation', name: 'confirmation', component: () => import('../views/ConfirmationView.vue'), meta: { requiresAuth: true } },
   { path: '/dashboard', name: 'dashboard', component: () => import('../views/DashboardView.vue'), meta: { requiresAuth: true } },

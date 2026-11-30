@@ -57,7 +57,7 @@ function toggleSave() {
           </div>
           <div class="rounded-xl bg-slate-50 p-4">
             <p class="font-extrabold text-blue-900">Includes</p>
-            <p class="mt-1 text-slate-600">Sample guide, welcome snack, shared stories</p>
+            <p class="mt-1 text-slate-600">{{ current.includes || 'Sample guide, welcome snack, shared stories' }}</p>
           </div>
         </div>
 

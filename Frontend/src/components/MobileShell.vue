@@ -63,6 +63,10 @@ const profileError = ref('')
 const deleteConfirmation = ref(false)
 const signOutConfirmation = ref(false)
 
+// Place listings
+const placeForm = reactive({ name: '', category: 'Nature', location: '', description: '', activities: '', includes: '', host: '', price: '', img: '' })
+const placeError = ref('')
+
 function refresh() {
   requestAnimationFrame(() => window.lucide?.createIcons?.())
 }
@@ -229,6 +233,21 @@ function confirmSignOut() {
   guestView.value = 'landing'
   store.toast('Signed out')
   refresh()
+}
+
+function submitPlaceListing() {
+  if (!placeForm.name.trim() || !placeForm.location.trim() || !placeForm.description.trim() || !placeForm.activities.trim() || !placeForm.includes.trim() || !placeForm.host.trim() || !placeForm.price) {
+    placeError.value = 'Please complete all required listing information.'
+    return
+  }
+  if (Number(placeForm.price) <= 0) {
+    placeError.value = 'Please enter a valid price.'
+    return
+  }
+  placeError.value = ''
+  const place = store.listPlace(placeForm)
+  openDetail(place.id)
+  store.toast('Your place is now listed!')
 }
 
 onMounted(refresh)
@@ -405,7 +424,10 @@ onMounted(refresh)
 
         <!-- EXPLORE -->
         <div v-show="view === 'explore'" class="px-5">
-          <h3 class="font-['Fraunces'] text-2xl font-bold text-blue-950">Explore Caraga</h3>
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="font-['Fraunces'] text-2xl font-bold text-blue-950">Explore Caraga</h3>
+            <button type="button" class="shrink-0 rounded-full px-3 py-2 text-xs font-extrabold" style="background:#264ab3;color:#fff" @click="view='list-place'">List place</button>
+          </div>
           <div class="mt-4 space-y-3">
             <button v-for="d in all" :key="d.id" class="w-full rounded-2xl border border-slate-100 p-3 text-left flex gap-3 shadow-sm" @click="openDetail(d.id)">
               <img :src="d.img" alt="" class="h-14 w-14 rounded-xl object-cover">
@@ -522,7 +544,7 @@ onMounted(refresh)
             </div>
             <div class="rounded-xl bg-slate-50 p-3">
               <p class="font-extrabold text-blue-900">Includes</p>
-              <p class="mt-1 text-slate-600">Guide, welcome snack, shared stories</p>
+              <p class="mt-1 text-slate-600">{{ current.includes || 'Guide, welcome snack, shared stories' }}</p>
             </div>
           </div>
 
@@ -747,22 +769,75 @@ onMounted(refresh)
             <button type="submit" class="w-full rounded-xl px-5 py-3 font-extrabold" style="background: #264ab3; color: #fff">Save changes</button>
           </form>
         </div>
+
+        <!-- LIST PLACE -->
+        <div v-show="view === 'list-place'" class="px-5">
+          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="view='explore'">
+            <i data-lucide="arrow-left" class="h-4 w-4"></i>Back to explore
+          </button>
+          <p class="mt-4 text-xs font-extrabold uppercase tracking-widest" style="color:#6f9d10">Create a listing</p>
+          <h2 class="mt-1 font-['Fraunces'] text-2xl font-bold text-blue-950">List a place</h2>
+          <p class="mt-2 text-sm text-slate-600">Share a destination, experience, or community attraction in Caraga.</p>
+
+          <form class="mt-4 space-y-3" @submit.prevent="submitPlaceListing">
+            <div>
+              <label class="mb-2 block text-sm font-bold" for="place-mobile-name">Place name *</label>
+              <input id="place-mobile-name" v-model="placeForm.name" type="text" class="w-full rounded-xl border border-slate-200 px-4 py-3" placeholder="e.g. Agusan River Eco Camp">
+            </div>
+            <div>
+              <label class="mb-2 block text-sm font-bold" for="place-mobile-category">Category *</label>
+              <select id="place-mobile-category" v-model="placeForm.category" class="w-full rounded-xl border border-slate-200 px-4 py-3">
+                <option>Nature</option><option>Culture</option><option>Adventure</option><option>Food</option><option>Farm stay</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-2 block text-sm font-bold" for="place-mobile-location">Location *</label>
+              <input id="place-mobile-location" v-model="placeForm.location" type="text" class="w-full rounded-xl border border-slate-200 px-4 py-3" placeholder="Municipality or barangay, province">
+            </div>
+            <div>
+              <label class="mb-2 block text-sm font-bold" for="place-mobile-description">Description *</label>
+              <textarea id="place-mobile-description" v-model="placeForm.description" rows="3" class="w-full rounded-xl border border-slate-200 px-4 py-3" placeholder="Describe what makes this place special"></textarea>
+            </div>
+            <div>
+              <label class="mb-2 block text-sm font-bold" for="place-mobile-activities">Available activities *</label>
+              <input id="place-mobile-activities" v-model="placeForm.activities" type="text" class="w-full rounded-xl border border-slate-200 px-4 py-3" placeholder="Hiking · Birdwatching">
+            </div>
+            <div>
+              <label class="mb-2 block text-sm font-bold" for="place-mobile-includes">Includes *</label>
+              <input id="place-mobile-includes" v-model="placeForm.includes" type="text" class="w-full rounded-xl border border-slate-200 px-4 py-3" placeholder="Guide, welcome snack, shared stories">
+            </div>
+            <div>
+              <label class="mb-2 block text-sm font-bold" for="place-mobile-host">Host or community *</label>
+              <input id="place-mobile-host" v-model="placeForm.host" type="text" class="w-full rounded-xl border border-slate-200 px-4 py-3" placeholder="Hosted by local guides in ...">
+            </div>
+            <div>
+              <label class="mb-2 block text-sm font-bold" for="place-mobile-price">Price per guest (₱) *</label>
+              <input id="place-mobile-price" v-model="placeForm.price" type="number" min="1" class="w-full rounded-xl border border-slate-200 px-4 py-3" placeholder="600">
+            </div>
+            <div>
+              <label class="mb-2 block text-sm font-bold" for="place-mobile-image">Image URL</label>
+              <input id="place-mobile-image" v-model="placeForm.img" type="url" class="w-full rounded-xl border border-slate-200 px-4 py-3" placeholder="https://…">
+            </div>
+            <p v-if="placeError" class="rounded-xl bg-red-50 p-3 text-sm text-red-700" role="alert">{{ placeError }}</p>
+            <button type="submit" class="w-full rounded-xl px-5 py-3 font-extrabold" style="background:#264ab3;color:#fff">Publish place listing</button>
+          </form>
+        </div>
         </template>
       </div>
-
-      <nav v-show="isPrimary && auth.isRegistered" class="mobile-bottom" aria-label="Mobile app navigation">
-        <button
-          v-for="t in tabs"
-          :key="t.key"
-          class="bottom-nav grid place-items-center gap-1 text-[10px] font-bold"
-          :class="{ active: view === t.key }"
-          type="button"
-          @click="view = t.key"
-        >
-          <i :data-lucide="t.icon" class="w-5 h-5"></i>
-          <span>{{ t.label }}</span>
-        </button>
-      </nav>
     </div>
+
+    <nav v-show="isPrimary && auth.isRegistered" class="mobile-bottom" aria-label="Mobile app navigation">
+      <button
+        v-for="t in tabs"
+        :key="t.key"
+        class="bottom-nav grid place-items-center gap-1 text-[10px] font-bold"
+        :class="{ active: view === t.key }"
+        type="button"
+        @click="view = t.key"
+      >
+        <i :data-lucide="t.icon" class="w-5 h-5"></i>
+        <span>{{ t.label }}</span>
+      </button>
+    </nav>
   </section>
 </template>
