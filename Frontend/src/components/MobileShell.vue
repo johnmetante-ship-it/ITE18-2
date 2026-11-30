@@ -261,7 +261,7 @@ onMounted(refresh)
         <template v-if="!auth.isRegistered">
           <div class="flex items-center justify-between p-5">
             <div>
-              <p class="text-[10px] font-extrabold text-blue-800" style="color: #264ab3">TARPHA CORP.</p>
+              <p class="text-[10px] font-extrabold text-blue-800" style="color: #264ab3">BUGTECH CORP.</p>
               <h2 class="text-lg font-extrabold text-blue-950">AgriSuroy</h2>
             </div>
             <button type="button" class="rounded-full border border-slate-200 px-3 py-2 text-xs font-extrabold text-blue-800" @click="guestGo('login')">Sign in</button>
@@ -397,7 +397,7 @@ onMounted(refresh)
         <template v-else>
         <div class="flex items-center justify-between p-5">
           <div>
-            <p class="text-[10px] font-extrabold text-blue-800" style="color: #264ab3">TARPHA CORP.</p>
+            <p class="text-[10px] font-extrabold text-blue-800" style="color: #264ab3">BUGTECH CORP.</p>
             <h2 class="text-lg font-extrabold text-blue-950">AgriSuroy</h2>
           </div>
           <button type="button" class="rounded-full bg-lime-200 p-2 text-blue-900" @click="go('profile')" aria-label="Open profile">

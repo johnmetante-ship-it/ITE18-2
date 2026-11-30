@@ -17,8 +17,8 @@ const router = useRouter()
         @click="router.push(auth.isRegistered ? '/home' : '/welcome')"
         aria-label="Return to AgriSuroy home"
       >
-        <span class="w-7 h-7 rounded-full bg-lime-400 text-blue-800 grid place-items-center font-extrabold">T</span>
-        <span class="text-sm font-extrabold tracking-tight" style="color: #264ab3">TARPHA CORP.</span>
+        <span class="w-7 h-7 rounded-full bg-lime-400 text-blue-800 grid place-items-center font-extrabold">B</span>
+        <span class="text-sm font-extrabold tracking-tight" style="color: #264ab3">BUGTECH CORP.</span>
       </button>
     </div>
   </header>
