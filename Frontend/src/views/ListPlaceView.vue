@@ -38,7 +38,7 @@ function submit() {
 <template>
   <div class="mx-auto max-w-[1180px] px-7 py-8 md:px-12 md:py-10">
     <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="router.push('/explore')">
-      <i data-lucide="arrow-left" class="h-5 w-5"></i>Back to explore
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>Back to explore
     </button>
 
     <div class="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_390px]">

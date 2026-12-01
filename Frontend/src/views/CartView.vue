@@ -49,12 +49,17 @@ function confirmCheckout() {
     store.toast('Order placed successfully')
   }
 }
+
+function backToMarketplace() {
+  if (window.history.length > 1) router.back()
+  else router.push('/marketplace')
+}
 </script>
 
 <template>
   <div class="mx-auto max-w-[1100px] px-7 py-9 md:px-12">
-    <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="router.push('/marketplace')">
-      <i data-lucide="arrow-left" class="h-5 w-5"></i>Continue shopping
+    <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="backToMarketplace">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>Continue shopping
     </button>
 
     <div class="mt-5 flex items-end justify-between gap-4">

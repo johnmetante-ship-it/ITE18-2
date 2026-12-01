@@ -30,7 +30,7 @@ function submit() {
 <template>
   <div class="mx-auto max-w-6xl px-5 py-5 lg:h-[calc(100vh-110px)] lg:overflow-hidden lg:px-8">
     <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="router.push('/welcome')">
-      <i data-lucide="arrow-left" class="w-5 h-5"></i>Back to browsing
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>Back to browsing
     </button>
 
     <section class="mt-4 overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm lg:grid lg:h-[calc(100%-44px)] lg:grid-cols-[300px_minmax(0,1fr)]">

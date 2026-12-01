@@ -28,12 +28,17 @@ function submit() {
   router.push('/confirmation')
   store.toast('Booking prepared')
 }
+
+function backToDestination() {
+  if (window.history.length > 1) router.back()
+  else router.push('/detail/' + store.current.id)
+}
 </script>
 
 <template>
   <div class="max-w-4xl mx-auto px-7 py-9">
-    <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="router.push('/detail/' + store.current.id)">
-      <i data-lucide="arrow-left" class="w-4 h-4"></i>Back to destination
+    <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="backToDestination">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>Back to destination
     </button>
     <h2 class="mt-5 font-['Fraunces'] font-bold text-blue-950" style="font-size: 24px">Plan your escape</h2>
     <p class="mt-2 text-slate-600">Choose your travel details and prepare your booking request.</p>

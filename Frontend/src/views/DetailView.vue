@@ -28,13 +28,18 @@ function toggleSave() {
   store.toggleSave(current.value.id)
   store.toast(nowSaved ? 'Saved to your trip ideas' : 'Removed from saved destinations')
 }
+
+function backToExplore() {
+  if (window.history.length > 1) router.back()
+  else router.push('/explore')
+}
 </script>
 
 <template>
   <div>
     <div class="px-7 pt-7 md:px-14">
-      <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="router.push('/explore')">
-        <i data-lucide="arrow-left" class="w-4 h-4"></i>Back to explore
+      <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="backToExplore">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>Back to explore
       </button>
     </div>
 

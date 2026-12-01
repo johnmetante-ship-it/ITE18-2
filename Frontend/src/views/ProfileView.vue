@@ -137,33 +137,20 @@ function deleteAccount() {
           <button type="button" class="shrink-0 rounded-full border border-blue-200 px-4 py-2 text-sm font-extrabold text-blue-800" @click="router.push('/cart')">View cart</button>
         </section>
 
-        <section class="rounded-3xl border border-slate-100 bg-white p-4 shadow-sm">
+        <section class="flex items-center justify-between gap-4 rounded-3xl border border-slate-100 bg-white p-4 shadow-sm">
           <div>
             <h3 class="font-['Fraunces'] font-bold text-blue-950" style="font-size:20px">Saved trip ideas</h3>
-            <p class="mt-1 text-sm text-slate-500">Destinations you want to revisit or book later</p>
+            <p class="mt-1 text-sm text-slate-500">
+              {{ store.savedList.length ? `${store.savedList.length} destination${store.savedList.length === 1 ? '' : 's'} saved` : 'No saved trip ideas yet' }}
+            </p>
           </div>
-
-          <div v-if="store.savedList.length" class="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-            <button v-for="destination in store.savedList" :key="destination.id" type="button" class="flex items-center gap-3 rounded-xl border border-slate-100 p-3 text-left hover:border-blue-200" @click="router.push(`/detail/${destination.id}`)">
-              <img :src="destination.img" :alt="destination.name" class="h-14 w-14 shrink-0 rounded-lg object-cover">
-              <div class="min-w-0">
-                <p class="truncate text-sm font-bold text-blue-950">{{ destination.name }}</p>
-                <p class="mt-1 text-xs text-slate-500">{{ destination.category }}</p>
-              </div>
-            </button>
-          </div>
-          <p v-else class="mt-3 rounded-xl bg-slate-50 p-5 text-sm text-slate-600">No saved trip ideas yet. Use the heart button on a destination.</p>
+          <button type="button" class="shrink-0 rounded-full border border-blue-200 px-4 py-2 text-sm font-extrabold text-blue-800" @click="router.push('/saved-trip-ideas')">View all</button>
         </section>
 
         <section class="rounded-3xl border border-slate-100 bg-white p-4 shadow-sm">
-          <div class="flex items-center justify-between gap-4">
-            <div>
-              <h3 class="font-['Fraunces'] font-bold text-blue-950" style="font-size: 20px">My listings</h3>
-              <p class="mt-1 text-sm text-slate-500">Manage products available in the marketplace</p>
-            </div>
-            <button type="button" class="shrink-0 rounded-full px-4 py-2 text-sm font-extrabold" style="background: #264ab3; color: #fff" @click="router.push('/marketplace/list')">
-              {{ market.userListings.length ? 'List an item' : 'List now' }}
-            </button>
+          <div>
+            <h3 class="font-['Fraunces'] font-bold text-blue-950" style="font-size: 20px">My listings</h3>
+            <p class="mt-1 text-sm text-slate-500">Manage products available in the marketplace</p>
           </div>
 
           <div v-if="market.userListings.length" class="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">

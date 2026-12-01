@@ -21,7 +21,7 @@ const upcoming = computed(() =>
         <h2 class="mt-2 font-['Fraunces'] font-bold text-blue-950" style="font-size: 24px">Your Caraga itinerary</h2>
       </div>
       <button type="button" class="rounded-full border border-slate-200 p-2 text-blue-800" @click="router.push('/home')" aria-label="Back to home">
-        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
       </button>
     </div>
 

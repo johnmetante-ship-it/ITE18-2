@@ -9,6 +9,7 @@ const store = useBookingStore()
 const market = useMarketplaceStore()
 
 const view = ref('home')
+const viewHistory = ref([])
 const tabs = [
   { key: 'home', icon: 'house', label: 'Home' },
   { key: 'explore', icon: 'compass', label: 'Explore' },
@@ -77,7 +78,15 @@ function refresh() {
 }
 
 function go(viewName) {
+  if (viewName !== view.value) viewHistory.value.push(view.value)
   view.value = viewName
+  refresh()
+}
+
+function goBack(fallback) {
+  const previous = viewHistory.value.pop()
+  view.value = previous || fallback
+  refresh()
 }
 
 function guestGo(viewName) {
@@ -517,7 +526,7 @@ onMounted(refresh)
 
         <!-- CART -->
         <div v-show="view === 'cart'" class="px-5 pb-6">
-          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="view = 'market'">
+          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="goBack('market')">
             <i data-lucide="arrow-left" class="h-4 w-4"></i>Continue shopping
           </button>
 
@@ -528,7 +537,7 @@ onMounted(refresh)
             <article v-for="line in market.cart" :key="line.itemId" class="rounded-2xl border border-slate-100 p-3 shadow-sm">
               <div class="flex gap-3">
                 <img :src="line.img" :alt="line.name" class="h-20 w-20 shrink-0 rounded-xl object-cover">
-                <div class="min-w-0 flex-1">
+                <div class="min-w-0">
                   <h3 class="text-sm font-bold text-blue-950">{{ line.name }}</h3>
                   <p class="mt-1 text-xs font-bold text-slate-500">Seller: {{ line.seller.name }}</p>
                   <p class="mt-2 font-extrabold text-blue-900">₱{{ line.price * line.quantity }}</p>
@@ -562,7 +571,7 @@ onMounted(refresh)
             </div>
             <h3 class="mt-4 font-['Fraunces'] text-xl font-bold text-blue-950">Your cart is empty</h3>
             <p class="mt-2 text-sm text-slate-600">Browse the marketplace and add items to your cart.</p>
-            <button type="button" class="mt-5 w-full rounded-xl px-5 py-3 text-sm font-extrabold text-white" style="background:#264ab3" @click="view = 'market'">Browse marketplace</button>
+            <button type="button" class="mt-5 w-full rounded-xl px-5 py-3 text-sm font-extrabold text-white" style="background:#264ab3" @click="go('market')">Browse marketplace</button>
           </div>
 
           <div v-if="mobileCheckoutReview" class="fixed inset-0 z-50 grid place-items-center bg-slate-950/50 p-5" role="dialog" aria-modal="true" aria-labelledby="mobile-cart-review-title">
@@ -600,7 +609,7 @@ onMounted(refresh)
 
         <!-- SELLER INFO -->
         <div v-show="view === 'seller'" class="px-5">
-          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="view = 'market'">
+          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="goBack('market')">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>Back to marketplace
           </button>
           <div v-if="sellerInfo" class="mt-4">
@@ -632,7 +641,7 @@ onMounted(refresh)
 
         <!-- LIST -->
         <div v-show="view === 'list'" class="px-5">
-          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="view = 'market'">
+          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="goBack('market')">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>Back to marketplace
           </button>
           <h2 class="mt-3 font-['Fraunces'] text-2xl font-bold text-blue-950">List an item</h2>
@@ -668,7 +677,7 @@ onMounted(refresh)
 
         <!-- DETAIL -->
         <div v-show="view === 'detail'" class="px-5">
-          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="go('explore')">
+          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="goBack('explore')">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>Back to explore
           </button>
           <img loading="lazy" class="mt-4 h-44 w-full rounded-3xl object-cover" :src="current.img" :alt="current.name">
@@ -725,7 +734,7 @@ onMounted(refresh)
 
         <!-- BOOKING -->
         <div v-show="view === 'booking'" class="px-5">
-          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="go('detail')">
+          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="goBack('detail')">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>Back to destination
           </button>
           <h2 class="mt-4 font-['Fraunces'] text-2xl font-bold text-blue-950">Plan your escape</h2>
@@ -903,7 +912,7 @@ onMounted(refresh)
 
         <!-- EDIT PROFILE -->
         <div v-show="view === 'edit-profile'" class="px-5">
-          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="view = 'profile'">
+          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="goBack('profile')">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>Back to profile
           </button>
           <h2 class="mt-3 font-['Fraunces'] text-2xl font-bold text-blue-950">Edit profile</h2>
@@ -949,7 +958,7 @@ onMounted(refresh)
 
         <!-- LIST PLACE -->
         <div v-show="view === 'list-place'" class="px-5">
-          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="view='explore'">
+          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="goBack('explore')">
             <i data-lucide="arrow-left" class="h-4 w-4"></i>Back to explore
           </button>
           <p class="mt-4 text-xs font-extrabold uppercase tracking-widest" style="color:#6f9d10">Create a listing</p>
@@ -999,6 +1008,31 @@ onMounted(refresh)
             <button type="submit" class="w-full rounded-xl px-5 py-3 font-extrabold" style="background:#264ab3;color:#fff">Publish place listing</button>
           </form>
         </div>
+
+        <!-- SAVED TRIP IDEAS -->
+        <div v-show="view === 'saved-trips'" class="px-5 pb-6">
+          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="goBack('profile')">
+            <i data-lucide="arrow-left" class="h-4 w-4"></i>Back to profile
+          </button>
+          <p class="mt-5 text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color:#6f9d10">My destinations</p>
+          <h2 class="mt-1 font-['Fraunces'] text-2xl font-bold text-blue-950">Saved trip ideas</h2>
+
+          <div v-if="store.savedList.length" class="mt-4 space-y-3">
+            <article v-for="destination in store.savedList" :key="destination.id" class="flex items-center gap-3 rounded-2xl border border-slate-100 p-3 shadow-sm">
+              <button type="button" class="flex min-w-0 flex-1 items-center gap-3 text-left" @click="openDetail(destination.id)">
+                <img :src="destination.img" :alt="destination.name" class="h-16 w-16 shrink-0 rounded-xl object-cover">
+                <div class="min-w-0"><p class="truncate text-sm font-bold text-blue-950">{{ destination.name }}</p><p class="mt-1 text-xs text-slate-500">{{ destination.category }}</p></div>
+              </button>
+              <button type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-red-200 text-red-600" aria-label="Remove saved destination" @click="store.toggleSave(destination.id); store.toast('Removed from saved destinations')">
+                <i data-lucide="heart" class="h-4 w-4"></i>
+              </button>
+            </article>
+          </div>
+          <div v-else class="mt-5 rounded-2xl bg-slate-50 p-8 text-center">
+            <p class="text-sm text-slate-600">No saved trip ideas yet.</p>
+            <button type="button" class="mt-4 rounded-xl px-5 py-3 text-sm font-extrabold text-white" style="background:#264ab3" @click="view = 'explore'">Explore destinations</button>
+          </div>
+        </div>
         </template>
       </div>
     </div>
@@ -1010,7 +1044,7 @@ onMounted(refresh)
         class="bottom-nav grid place-items-center gap-1 text-[10px] font-bold"
         :class="{ active: view === t.key }"
         type="button"
-        @click="view = t.key"
+        @click="go(t.key)"
       >
         <i :data-lucide="t.icon" class="w-5 h-5"></i>
         <span>{{ t.label }}</span>

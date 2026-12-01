@@ -20,6 +20,7 @@ const routes = [
   { path: '/dashboard', name: 'dashboard', component: () => import('../views/DashboardView.vue'), meta: { requiresAuth: true } },
   { path: '/profile', name: 'profile', component: () => import('../views/ProfileView.vue'), meta: { requiresAuth: true } },
   { path: '/cart', name: 'cart', component: () => import('../views/CartView.vue'), meta: { requiresAuth: true } },
+  { path: '/saved-trip-ideas', name: 'saved-trip-ideas', component: () => import('../views/SavedTripIdeasView.vue'), meta: { requiresAuth: true } },
 ]
 
 const router = createRouter({
