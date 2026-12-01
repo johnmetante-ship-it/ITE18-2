@@ -515,6 +515,89 @@ onMounted(refresh)
           </div>
         </div>
 
+        <!-- CART -->
+        <div v-show="view === 'cart'" class="px-5 pb-6">
+          <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="view = 'market'">
+            <i data-lucide="arrow-left" class="h-4 w-4"></i>Continue shopping
+          </button>
+
+          <p class="mt-5 text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color:#6f9d10">Marketplace · Cart</p>
+          <h2 class="mt-1 font-['Fraunces'] text-2xl font-bold text-blue-950">Shopping cart</h2>
+
+          <div v-if="market.cart.length" class="mt-4 space-y-3">
+            <article v-for="line in market.cart" :key="line.itemId" class="rounded-2xl border border-slate-100 p-3 shadow-sm">
+              <div class="flex gap-3">
+                <img :src="line.img" :alt="line.name" class="h-20 w-20 shrink-0 rounded-xl object-cover">
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-sm font-bold text-blue-950">{{ line.name }}</h3>
+                  <p class="mt-1 text-xs font-bold text-slate-500">Seller: {{ line.seller.name }}</p>
+                  <p class="mt-2 font-extrabold text-blue-900">₱{{ line.price * line.quantity }}</p>
+                </div>
+              </div>
+
+              <div class="mt-3 flex flex-wrap items-center gap-3">
+                <span class="text-xs font-bold text-slate-600">Quantity</span>
+                <div class="cart-quantity-control" :aria-label="`Quantity for ${line.name}`">
+                  <button type="button" :disabled="line.quantity <= 1" aria-label="Decrease quantity" @click="market.setCartQuantity(line.itemId, line.quantity - 1)">−</button>
+                  <span>{{ line.quantity }}</span>
+                  <button type="button" aria-label="Increase quantity" @click="market.setCartQuantity(line.itemId, line.quantity + 1)">+</button>
+                </div>
+                <button type="button" class="cart-remove-button" @click="removeFromCart(line.itemId)">Remove</button>
+              </div>
+            </article>
+
+            <aside class="rounded-2xl border border-slate-100 bg-slate-50 p-4">
+              <h3 class="font-['Fraunces'] text-lg font-bold text-blue-950">Order summary</h3>
+              <dl class="mt-3 space-y-2 text-sm">
+                <div class="flex justify-between gap-4 text-slate-600"><dt>Subtotal</dt><dd class="font-bold">₱{{ market.cartTotal }}</dd></div>
+                <div class="flex justify-between gap-4 border-t border-slate-200 pt-3 text-blue-950"><dt class="font-extrabold">Total</dt><dd class="text-lg font-extrabold">₱{{ market.cartTotal }}</dd></div>
+              </dl>
+              <button type="button" class="mt-4 w-full rounded-xl px-5 py-3 font-extrabold text-white" style="background:#264ab3" @click="checkoutCart">Review &amp; place order</button>
+            </aside>
+          </div>
+
+          <div v-else class="mt-5 rounded-2xl border border-slate-100 p-8 text-center">
+            <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-slate-100 text-slate-400">
+              <i data-lucide="shopping-cart" class="h-7 w-7"></i>
+            </div>
+            <h3 class="mt-4 font-['Fraunces'] text-xl font-bold text-blue-950">Your cart is empty</h3>
+            <p class="mt-2 text-sm text-slate-600">Browse the marketplace and add items to your cart.</p>
+            <button type="button" class="mt-5 w-full rounded-xl px-5 py-3 text-sm font-extrabold text-white" style="background:#264ab3" @click="view = 'market'">Browse marketplace</button>
+          </div>
+
+          <div v-if="mobileCheckoutReview" class="fixed inset-0 z-50 grid place-items-center bg-slate-950/50 p-5" role="dialog" aria-modal="true" aria-labelledby="mobile-cart-review-title">
+            <div class="max-h-[calc(100vh-40px)] w-full overflow-y-auto rounded-3xl bg-white p-5 shadow-2xl">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color:#6f9d10">Final step</p>
+                  <h3 id="mobile-cart-review-title" class="mt-1 font-['Fraunces'] text-xl font-bold text-blue-950">Review your order</h3>
+                </div>
+                <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-slate-200 text-slate-500" aria-label="Close order review" @click="mobileCheckoutReview=false">×</button>
+              </div>
+
+              <div class="mt-4 space-y-3">
+                <div><label class="mb-2 block text-sm font-bold" for="mobile-receiver-name">Receiver name</label><input id="mobile-receiver-name" v-model="mobileReceiver.name" type="text" class="w-full rounded-xl border border-slate-200 px-4 py-3"></div>
+                <div><label class="mb-2 block text-sm font-bold" for="mobile-receiver-phone">Contact number</label><input id="mobile-receiver-phone" v-model="mobileReceiver.phone" type="tel" class="w-full rounded-xl border border-slate-200 px-4 py-3"></div>
+                <div><label class="mb-2 block text-sm font-bold" for="mobile-receiver-address">Delivery address</label><textarea id="mobile-receiver-address" v-model="mobileReceiver.address" rows="3" class="w-full rounded-xl border border-slate-200 px-4 py-3"></textarea></div>
+
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="font-bold text-blue-950">Payment: {{ mobileReceiver.payment }}</p>
+                  <div class="mt-3 space-y-2 text-sm">
+                    <div v-for="line in market.cart" :key="line.itemId" class="flex justify-between gap-3 text-slate-600"><span class="min-w-0 truncate">{{ line.quantity }}× {{ line.name }}</span><strong class="shrink-0">₱{{ line.price * line.quantity }}</strong></div>
+                    <div class="flex justify-between gap-3 border-t border-slate-200 pt-3 text-blue-950"><strong>Total</strong><strong>₱{{ market.cartTotal }}</strong></div>
+                  </div>
+                </div>
+
+                <p v-if="mobileCheckoutError" class="rounded-xl bg-red-50 p-3 text-sm text-red-700" role="alert">{{ mobileCheckoutError }}</p>
+                <div class="grid grid-cols-2 gap-3">
+                  <button type="button" class="rounded-xl border border-slate-200 px-3 py-3 font-extrabold text-slate-600" @click="mobileCheckoutReview=false">Go back</button>
+                  <button type="button" class="rounded-xl px-3 py-3 font-extrabold text-white" style="background:#264ab3" @click="confirmMobileCheckout">Place order</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- SELLER INFO -->
         <div v-show="view === 'seller'" class="px-5">
           <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="view = 'market'">
