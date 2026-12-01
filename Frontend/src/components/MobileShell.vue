@@ -826,6 +826,27 @@ onMounted(refresh)
             </div>
           </dl>
 
+          <div class="mt-5 rounded-2xl border border-slate-100 bg-white p-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-blue-950">Shopping cart</h4>
+                <p class="mt-1 text-xs text-slate-500">{{ market.cartCount }} item{{ market.cartCount === 1 ? '' : 's' }} · ₱{{ market.cartTotal }} total</p>
+              </div>
+              <button type="button" class="rounded-full border border-blue-200 px-3 py-2 text-xs font-extrabold text-blue-800" @click="view = 'cart'">View cart</button>
+            </div>
+          </div>
+
+          <div class="mt-3 rounded-2xl border border-slate-100 bg-white p-4">
+            <h4 class="font-bold text-blue-950">Saved trip ideas</h4>
+            <div v-if="store.savedList.length" class="mt-3 space-y-2">
+              <button v-for="destination in store.savedList" :key="destination.id" type="button" class="flex w-full items-center gap-3 rounded-xl bg-slate-50 p-3 text-left" @click="openDetail(destination.id)">
+                <img :src="destination.img" :alt="destination.name" class="h-12 w-12 shrink-0 rounded-lg object-cover">
+                <div class="min-w-0"><p class="truncate text-sm font-bold text-blue-950">{{ destination.name }}</p><p class="mt-1 text-xs text-slate-500">{{ destination.category }}</p></div>
+              </button>
+            </div>
+            <p v-else class="mt-2 text-sm text-slate-600">No saved trip ideas yet.</p>
+          </div>
+
           <div class="mt-5">
             <div class="flex items-center justify-between gap-3">
               <h4 class="font-bold text-blue-950">My listings</h4>

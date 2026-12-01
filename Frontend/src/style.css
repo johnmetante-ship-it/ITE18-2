@@ -281,3 +281,12 @@ textarea,
 .border-lime-200 {
   transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
 }
+
+.heart-button { background: #fff; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease; }
+.heart-button:hover { border-color: #60a5fa; background: #eff6ff; }
+.heart-button:active { transform: scale(.94); }
+.heart-button.saved { color: #dc2626 !important; border-color: #f87171; }
+.heart-button.saved .heart-icon { fill: currentColor; stroke: currentColor; }
+.dark-theme .heart-button { background: #1e293b; }
+.dark-theme .heart-button:hover { background: #334155; border-color: #93b4ff; }
+.dark-theme .heart-button.saved { color: #f87171 !important; border-color: #f87171; }

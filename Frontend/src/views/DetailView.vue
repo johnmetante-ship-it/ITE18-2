@@ -91,11 +91,21 @@ function toggleSave() {
           <div class="flex gap-2">
             <button
               type="button"
-              class="rounded-xl border border-slate-200 p-3"
+              class="heart-button grid h-12 w-12 place-items-center rounded-xl border border-slate-200"
               :class="saved ? 'saved' : 'text-slate-600'"
               :aria-label="saved ? 'Remove saved destination' : 'Save destination'"
+              :title="saved ? 'Remove saved destination' : 'Save destination'"
               @click="toggleSave"
-            ><i data-lucide="heart" class="w-5 h-5"></i></button>
+            ><svg
+              class="heart-icon h-5 w-5"
+              viewBox="0 0 24 24"
+              :fill="saved ? 'currentColor' : 'none'"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            ><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" /></svg></button>
             <button type="button" class="rounded-xl px-5 py-3 font-extrabold" style="background: #264ab3; color: #fff" @click="router.push('/booking')">Book now</button>
           </div>
         </div>

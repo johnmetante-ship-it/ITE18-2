@@ -79,8 +79,10 @@ export const useBookingStore = defineStore('booking', () => {
   }
 
   function toggleSave(id) {
-    if (saved.value.has(id)) saved.value.delete(id)
-    else saved.value.add(id)
+    const next = new Set(saved.value)
+    if (next.has(id)) next.delete(id)
+    else next.add(id)
+    saved.value = next
   }
 
   function confirmBooking(data) {
