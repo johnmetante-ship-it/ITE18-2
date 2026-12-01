@@ -88,7 +88,7 @@ function deleteAccount() {
   <div class="mx-auto min-h-[calc(100vh-110px)] max-w-[1600px] overflow-y-auto px-8 pb-6 pt-5">
     <div class="mb-4 flex items-end justify-between">
       <div>
-        <p class="text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color: #6f9d10">My profile · Demo</p>
+        <p class="text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color: #6f9d10">My profile</p>
         <h2 class="mt-1 font-['Fraunces'] font-bold text-blue-950" style="font-size: 28px">Account details</h2>
       </div>
     </div>
@@ -165,7 +165,7 @@ function deleteAccount() {
         <section class="flex flex-col gap-4 rounded-3xl border border-red-200 bg-red-50 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 class="font-['Fraunces'] font-bold text-red-900" style="font-size: 20px">Delete account</h3>
-            <p class="mt-1 max-w-xl text-sm text-red-800">This permanently removes your profile, listings, purchases, and saved demo data from this device.</p>
+            <p class="mt-1 max-w-xl text-sm text-red-800">This permanently removes your profile, listings, purchases, bookings, and saved data from this device.</p>
           </div>
           <button type="button" class="shrink-0 rounded-xl bg-red-700 px-5 py-3 font-extrabold text-white" @click="deleteConfirmation = true">Delete my account</button>
         </section>

@@ -40,13 +40,17 @@ watch(() => store.theme, (theme) => {
   document.documentElement.classList.toggle('dark-theme', theme === 'dark')
   refreshIcons()
 }, { immediate: true })
+
+function toggleTheme() {
+  store.toggleTheme()
+}
 </script>
 
 <template>
   <div class="app-shell">
     <main class="web-stage mx-auto" :class="store.mode === 'desktop' ? 'p-5' : 'p-0'">
       <section v-if="store.mode === 'desktop'" class="web-page bg-white rounded-[30px] overflow-hidden shadow-xl shadow-blue-950/10">
-        <WebNav />
+        <WebNav @toggle-theme="toggleTheme" />
         <router-view v-slot="{ Component }">
           <transition name="view" mode="out-in">
             <component :is="Component" />

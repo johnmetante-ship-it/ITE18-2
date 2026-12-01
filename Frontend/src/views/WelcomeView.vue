@@ -32,7 +32,7 @@ const router = useRouter()
       <div class="flex items-end justify-between gap-5">
         <div>
           <p class="text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color: #6f9d10">Browse as a guest</p>
-          <h2 class="mt-2 font-['Fraunces'] font-bold text-blue-950" style="font-size: 24px">Sample experiences to explore</h2>
+          <h2 class="mt-2 font-['Fraunces'] font-bold text-blue-950" style="font-size: 24px">Experiences to explore</h2>
         </div>
         <button type="button" class="text-sm font-bold text-blue-800 hover:underline" @click="router.push('/register')">Register to plan a trip</button>
       </div>
@@ -55,7 +55,7 @@ const router = useRouter()
 
     <section class="mx-7 mb-10 rounded-3xl bg-lime-100 p-7 text-center md:mx-14" style="background: #ecfccb">
       <h2 class="font-['Fraunces'] font-bold text-blue-950" style="font-size: 24px">Ready to plan your Caraga escape?</h2>
-      <p class="mx-auto mt-3 max-w-xl text-slate-700" style="color: #334155">Registration is free and keeps your saved destinations and demo bookings in one place.</p>
+      <p class="mx-auto mt-3 max-w-xl text-slate-700" style="color: #334155">Registration is free and keeps your saved destinations and bookings in one place.</p>
       <button type="button" class="mt-5 rounded-xl px-6 py-3 font-extrabold" style="background: #264ab3; color: #fff" @click="router.push('/register')">Register now</button>
     </section>
   </div>

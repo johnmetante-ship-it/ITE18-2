@@ -85,7 +85,7 @@ function guestGo(viewName) {
 }
 
 function buyNow(id) {
-  if (market.buy(id)) store.toast('Purchased! This is a demo order.')
+  if (market.buy(id)) store.toast('Purchase completed')
   else store.toast('That item is out of stock.')
 }
 
@@ -122,7 +122,7 @@ function toggleSave() {
 
 function submitBooking() {
   if (!form.date || !form.guests || !form.activity || !form.name.trim() || !form.email.trim()) {
-    error.value = 'Please complete each field to continue with this demo booking.'
+    error.value = 'Please complete each field to continue.'
     return
   }
   error.value = ''
@@ -323,13 +323,13 @@ onMounted(refresh)
             <button class="mt-3 w-full rounded-xl border border-blue-200 py-3 font-extrabold text-blue-800" type="button" @click="guestGo('browse')">Browse experiences</button>
             <button class="mt-3 w-full rounded-xl border border-blue-200 py-3 font-extrabold text-blue-800" type="button" @click="guestGo('market')">Browse marketplace</button>
 
-            <h3 class="mt-7 font-bold text-blue-950">Featured samples</h3>
+            <h3 class="mt-7 font-bold text-blue-950">Featured experiences</h3>
             <div class="mt-3 space-y-3">
               <button v-for="d in all.slice(0, 3)" :key="d.id" class="w-full rounded-2xl border border-slate-100 p-3 text-left flex gap-3 shadow-sm" @click="guestGo('register')">
                 <img :src="d.img" alt="" class="h-14 w-14 rounded-xl object-cover">
                 <span>
                   <b class="block text-sm text-blue-950">{{ d.name }}</b>
-                  <small class="text-slate-500">{{ d.category }} · Register to view</small>
+                  <small class="text-slate-500">{{ d.category }}</small>
                 </span>
               </button>
             </div>
@@ -340,13 +340,13 @@ onMounted(refresh)
               <i data-lucide="arrow-left" class="w-4 h-4"></i>Back
             </button>
             <h3 class="mt-3 font-['Fraunces'] text-2xl font-bold text-blue-950">Explore Caraga</h3>
-            <p class="mt-2 text-sm text-slate-600">Browse sample experiences. Register to unlock full details and booking.</p>
+            <p class="mt-2 text-sm text-slate-600">Browse experiences. Register to unlock full details and booking.</p>
             <div class="mt-4 space-y-3">
               <button v-for="d in all" :key="d.id" class="w-full rounded-2xl border border-slate-100 p-3 text-left flex gap-3 shadow-sm" @click="guestGo('register')">
                 <img :src="d.img" alt="" class="h-14 w-14 rounded-xl object-cover">
                 <span>
                   <b class="block text-sm text-blue-950">{{ d.name }}</b>
-                  <small class="text-slate-500">{{ d.category }} · {{ d.overview }}</small>
+                  <small class="text-slate-500">{{ d.category }}</small>
                 </span>
               </button>
             </div>
@@ -375,7 +375,7 @@ onMounted(refresh)
               <i data-lucide="arrow-left" class="w-4 h-4"></i>Back
             </button>
             <h2 class="mt-3 font-['Fraunces'] text-2xl font-bold text-blue-950">Create your free account</h2>
-            <p class="mt-2 text-sm text-slate-600">Save destinations and plan demo bookings across Caraga.</p>
+            <p class="mt-2 text-sm text-slate-600">Save destinations and plan bookings across Caraga.</p>
 
             <form class="mt-5 space-y-4" @submit.prevent="submitRegister">
               <div>
@@ -463,13 +463,13 @@ onMounted(refresh)
           <img loading="lazy" class="h-40 w-full rounded-3xl object-cover" src="https://images.pexels.com/photos/27138224/pexels-photo-27138224.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Rice field and mountain landscape">
           <p class="mt-4 font-['Fraunces'] text-2xl font-bold text-blue-950">Discover nature, one local story at a time.</p>
           <button class="mt-4 w-full rounded-xl py-3 font-extrabold" type="button" style="background: #264ab3; color: #fff" @click="go('explore')">Explore destinations</button>
-          <h3 class="mt-7 font-bold text-blue-950">Featured samples</h3>
+          <h3 class="mt-7 font-bold text-blue-950">Featured experiences</h3>
           <div class="mt-3 space-y-3">
             <button v-for="d in all.slice(0, 3)" :key="d.id" class="w-full rounded-2xl border border-slate-100 p-3 text-left flex gap-3 shadow-sm" @click="openDetail(d.id)">
               <img :src="d.img" alt="" class="h-14 w-14 rounded-xl object-cover">
               <span>
                 <b class="block text-sm text-blue-950">{{ d.name }}</b>
-                <small class="text-slate-500">{{ d.category }} · Demo</small>
+                <small class="text-slate-500">{{ d.category }}</small>
               </span>
             </button>
           </div>
@@ -486,7 +486,7 @@ onMounted(refresh)
               <img :src="d.img" alt="" class="h-14 w-14 rounded-xl object-cover">
               <span>
                 <b class="block text-sm text-blue-950">{{ d.name }}</b>
-                <small class="text-slate-500">{{ d.category }} · Demo</small>
+                <small class="text-slate-500">{{ d.category }}</small>
               </span>
             </button>
           </div>
@@ -523,7 +523,7 @@ onMounted(refresh)
           <div v-if="sellerInfo" class="mt-4">
             <div class="flex items-center gap-3">
               <img v-if="sellerInfo.avatar" :src="sellerInfo.avatar" class="h-12 w-12 shrink-0 rounded-full object-cover" alt="Seller photo">
-              <div v-else class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-blue-800 text-white font-extrabold">{{ sellerInitials }}</div>
+              <div v-else class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-blue-800 text-sm font-extrabold text-white">{{ sellerInitials }}</div>
               <div class="min-w-0">
                 <h3 class="font-['Fraunces'] text-xl font-bold text-blue-950">{{ sellerInfo.name }}</h3>
                 <span class="text-xs font-extrabold" style="color: #6f9d10">{{ sellerInfo.accountType }}</span>
@@ -589,7 +589,7 @@ onMounted(refresh)
             <i data-lucide="arrow-left" class="w-4 h-4"></i>Back to explore
           </button>
           <img loading="lazy" class="mt-4 h-44 w-full rounded-3xl object-cover" :src="current.img" :alt="current.name">
-          <p class="mt-4 text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color: #6f9d10">Sample destination ·</p>
+          <p class="mt-4 text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color: #6f9d10">Destination</p>
           <h2 class="mt-1 font-['Fraunces'] text-2xl font-bold text-blue-950">{{ current.name }}</h2>
           <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ current.overview }}</p>
 
@@ -628,7 +628,7 @@ onMounted(refresh)
 
           <div class="mt-4 flex items-center justify-between gap-3">
             <div>
-              <p class="text-xs font-bold text-slate-500">Sample price</p>
+              <p class="text-xs font-bold text-slate-500">Price</p>
               <p class="font-extrabold text-blue-900">{{ current.price }}</p>
             </div>
             <div class="flex gap-2">
@@ -645,12 +645,12 @@ onMounted(refresh)
           <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="go('detail')">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>Back to destination
           </button>
-          <h2 class="mt-4 font-['Fraunces'] text-2xl font-bold text-blue-950">Plan your demo escape</h2>
-          <p class="mt-2 text-sm text-slate-600">Client-side demo. Dates, availability, and prices are sample only.</p>
+          <h2 class="mt-4 font-['Fraunces'] text-2xl font-bold text-blue-950">Plan your escape</h2>
+          <p class="mt-2 text-sm text-slate-600">Choose your preferred dates and travel details.</p>
 
           <form class="mt-5 space-y-4" @submit.prevent="submitBooking">
             <div>
-              <label class="mb-2 block font-bold text-sm" for="m-date">Preferred demo date</label>
+              <label class="mb-2 block font-bold text-sm" for="m-date">Preferred date</label>
               <input id="m-date" v-model="form.date" type="date" class="w-full rounded-xl border border-slate-200 px-4 py-3">
             </div>
             <div>
@@ -681,11 +681,11 @@ onMounted(refresh)
               <h3 class="font-bold text-blue-950">Booking summary</h3>
               <dl class="mt-3 space-y-2 text-sm text-slate-600">
                 <div class="flex justify-between gap-4"><dt>Destination</dt><dd class="font-bold text-right">{{ current.name }}</dd></div>
-                <div class="flex justify-between gap-4"><dt>Date</dt><dd class="font-bold text-right">{{ form.date || 'Choose a demo date' }}</dd></div>
+                <div class="flex justify-between gap-4"><dt>Date</dt><dd class="font-bold text-right">{{ form.date || 'Choose a date' }}</dd></div>
                 <div class="flex justify-between gap-4"><dt>Guests</dt><dd class="font-bold text-right">{{ form.guests || 'Choose guests' }}</dd></div>
                 <div class="flex justify-between gap-4"><dt>Price</dt><dd class="font-bold text-right">price on request</dd></div>
               </dl>
-              <button type="submit" class="mt-4 w-full rounded-xl px-5 py-3 font-extrabold" style="background: #264ab3; color: #fff">Confirm demo booking</button>
+              <button type="submit" class="mt-4 w-full rounded-xl px-5 py-3 font-extrabold" style="background: #264ab3; color: #fff">Confirm booking</button>
             </aside>
           </form>
         </div>
@@ -695,8 +695,8 @@ onMounted(refresh)
           <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-lime-200 text-blue-900">
             <i data-lucide="check" class="w-7 h-7"></i>
           </div>
-          <h2 class="mt-4 font-['Fraunces'] text-2xl font-bold text-blue-950">Your demo trip is in the plan!</h2>
-          <p class="mx-auto mt-3 text-sm leading-relaxed text-slate-600">Your sample booking has been prepared locally. No real reservation or payment was made.</p>
+          <h2 class="mt-4 font-['Fraunces'] text-2xl font-bold text-blue-950">Your trip is ready to plan!</h2>
+          <p class="mx-auto mt-3 text-sm leading-relaxed text-slate-600">Your booking request has been prepared. Review it in your itinerary or continue exploring.</p>
           <div class="mt-5 space-y-3">
             <button type="button" class="w-full rounded-xl px-5 py-3 font-extrabold" style="background: #264ab3; color: #fff" @click="go('bookings')">View my itinerary</button>
             <button type="button" class="w-full rounded-xl border border-blue-200 bg-white px-5 py-3 font-extrabold text-blue-800" @click="go('explore')">Keep exploring</button>
@@ -707,7 +707,7 @@ onMounted(refresh)
         <div v-show="view === 'bookings'" class="px-5">
           <h3 class="font-['Fraunces'] text-2xl font-bold text-blue-950">My bookings</h3>
           <div class="mt-4 rounded-2xl bg-lime-100 p-4 text-sm text-slate-700">
-            {{ store.booked ? `${store.booked.destination} · ${store.booked.date} · ${store.booked.guests}` : 'No demo booking yet. Explore an experience to plan your trip.' }}
+            {{ store.booked ? `${store.booked.destination} · ${store.booked.date} · ${store.booked.guests}` : 'No booking yet. Explore an experience to plan your trip.' }}
           </div>
           <h4 class="mt-6 font-bold text-blue-950">Saved destinations</h4>
           <div v-if="store.savedList.length" class="mt-2 space-y-2 text-sm text-slate-600">

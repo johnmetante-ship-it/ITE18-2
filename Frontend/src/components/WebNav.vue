@@ -8,6 +8,7 @@ const auth = useAuthStore()
 const router = useRouter()
 const route = useRoute()
 const store = useBookingStore()
+const emit = defineEmits(['toggle-theme'])
 
 const navItems = [
   { label: 'Home', path: '/home' },
@@ -64,7 +65,7 @@ function confirmSignOut() {
       <div class="flex shrink-0 items-center gap-3">
         <span class="hidden lg:inline text-sm font-bold text-slate-500">Hi, {{ auth.user.name.split(' ')[0] }}</span>
         <button type="button" class="text-sm font-bold text-slate-600 hover:underline" @click="signOutConfirmation = true">Sign out</button>
-        <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-slate-200 text-slate-600" :aria-label="store.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" @click="store.toggleTheme()">
+        <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-slate-200 text-slate-600" :aria-label="store.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" @click="emit('toggle-theme')">
           <i :data-lucide="store.theme === 'dark' ? 'sun' : 'moon'" class="h-4 w-4"></i>
         </button>
       </div>
@@ -76,7 +77,7 @@ function confirmSignOut() {
         <button type="button" class="hover:text-blue-800" @click="router.push('/marketplace')">Marketplace</button>
         <button type="button" class="hover:text-blue-800" @click="router.push('/login')">Sign in</button>
         <button type="button" class="rounded-full px-4 py-2 font-extrabold" style="background: #264ab3; color: #fff" @click="router.push('/register')">Register</button>
-        <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-slate-200 text-slate-600" :aria-label="store.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" @click="store.toggleTheme()">
+        <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-slate-200 text-slate-600" :aria-label="store.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" @click="emit('toggle-theme')">
           <i :data-lucide="store.theme === 'dark' ? 'sun' : 'moon'" class="h-4 w-4"></i>
         </button>
       </nav>

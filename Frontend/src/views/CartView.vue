@@ -74,9 +74,13 @@ function confirmCheckout() {
               <h2 class="font-bold text-blue-950">{{ line.name }}</h2>
               <p class="mt-1 text-xs font-bold text-slate-500">Seller: {{ line.seller.name }}</p>
               <div class="mt-4 flex flex-wrap items-center gap-3">
-                <label class="text-xs font-bold text-slate-600" :for="`qty-${line.itemId}`">Quantity</label>
-                <input :id="`qty-${line.itemId}`" type="number" min="1" :value="line.quantity" class="w-20 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold" @change="updateQuantity(line.itemId, $event)">
-                <button type="button" class="text-xs font-extrabold text-red-600 hover:underline" @click="remove(line.itemId)">Remove</button>
+                <span class="text-xs font-bold text-slate-600">Quantity</span>
+                <div class="cart-quantity-control" :aria-label="`Quantity for ${line.name}`">
+                  <button type="button" :disabled="line.quantity <= 1" aria-label="Decrease quantity" @click="market.setCartQuantity(line.itemId, line.quantity - 1)">−</button>
+                  <span>{{ line.quantity }}</span>
+                  <button type="button" aria-label="Increase quantity" @click="market.setCartQuantity(line.itemId, line.quantity + 1)">+</button>
+                </div>
+                <button type="button" class="cart-remove-button" @click="remove(line.itemId)">Remove</button>
               </div>
             </div>
             <p class="shrink-0 font-extrabold text-blue-900">₱{{ line.price * line.quantity }}</p>

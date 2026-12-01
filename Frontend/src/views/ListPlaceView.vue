@@ -115,7 +115,7 @@ function submit() {
               <div class="rounded-xl bg-slate-50 p-3"><dt class="font-extrabold text-blue-900">Includes</dt><dd class="mt-1 text-slate-600">{{ form.includes || 'Not set' }}</dd></div>
             </dl>
             <div class="mt-4 border-t border-slate-100 pt-4">
-              <p class="text-xs font-bold text-slate-500">Sample price</p>
+              <p class="text-xs font-bold text-slate-500">Price</p>
               <div class="mt-1 flex items-center justify-between gap-3">
                 <p class="font-extrabold text-blue-900">₱{{ form.price || '0' }} / guest</p>
                 <span class="rounded-lg px-3 py-2 text-xs font-extrabold text-white" style="background:#264ab3">Book now</span>

@@ -46,7 +46,7 @@ function toggleSave() {
       </div>
 
       <div class="pt-7 md:pt-0">
-        <p class="text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color: #6f9d10">Sample destination ·</p>
+        <p class="text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color: #6f9d10">Destination</p>
         <h2 class="mt-2 font-['Fraunces'] text-3xl font-bold text-blue-950">{{ current.name }}</h2>
         <p class="mt-4 leading-relaxed text-slate-600">{{ current.overview }}</p>
 
@@ -57,7 +57,7 @@ function toggleSave() {
           </div>
           <div class="rounded-xl bg-slate-50 p-4">
             <p class="font-extrabold text-blue-900">Includes</p>
-            <p class="mt-1 text-slate-600">{{ current.includes || 'Sample guide, welcome snack, shared stories' }}</p>
+            <p class="mt-1 text-slate-600">{{ current.includes || 'Local guide, welcome snack, shared stories' }}</p>
           </div>
         </div>
 
@@ -85,7 +85,7 @@ function toggleSave() {
 
         <div class="mt-6 flex items-center justify-between gap-3">
           <div>
-            <p class="text-xs font-bold text-slate-500">Sample price</p>
+            <p class="text-xs font-bold text-slate-500">Price</p>
             <p class="font-extrabold text-blue-900">{{ current.price }}</p>
           </div>
           <div class="flex gap-2">

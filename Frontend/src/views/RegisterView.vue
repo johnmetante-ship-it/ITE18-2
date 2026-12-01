@@ -40,7 +40,7 @@ function submit() {
             <i data-lucide="sprout" class="w-7 h-7"></i>
           </div>
           <h1 class="mt-5 font-['Fraunces'] font-bold" style="font-size: 30px">Create your free account</h1>
-          <p class="mt-3 max-w-xs text-sm leading-6 text-blue-100">Save destinations and plan demo bookings across Caraga.</p>
+          <p class="mt-3 max-w-xs text-sm leading-6 text-blue-100">Save destinations and plan bookings across Caraga.</p>
         </div>
         <p class="hidden text-xs font-bold uppercase tracking-widest text-blue-200 lg:block">Discover · Experience · Connect</p>
       </aside>
@@ -71,7 +71,7 @@ function submit() {
           </div>
           <div>
             <label class="mb-1.5 block text-sm font-bold" for="reg-password">Password</label>
-            <input id="reg-password" v-model="form.password" type="password" autocomplete="new-password" class="w-full rounded-xl border border-slate-200 px-4 py-2.5" placeholder="Demo password">
+            <input id="reg-password" v-model="form.password" type="password" autocomplete="new-password" class="w-full rounded-xl border border-slate-200 px-4 py-2.5" placeholder="Create a password">
           </div>
 
           <div class="lg:col-span-2">

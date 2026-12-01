@@ -103,27 +103,6 @@ export const useMarketplaceStore = defineStore('marketplace', () => {
     persistMarketplace(userListings.value, purchases.value, cart.value)
   }
 
-  function seedDemoListing(seller) {
-    userListings.value.unshift({
-      id: 'demo-' + Date.now(),
-      name: 'Cabadbaran Mangoes (1 kg)',
-      category: 'Produce',
-      price: 180,
-      stock: 8,
-      description: 'Sweet ripe mangoes from a demo farm in Cabadbaran.',
-      img: 'https://images.pexels.com/photos/1002703/pexels-photo-1002703.jpeg?auto=compress&cs=tinysrgb&w=600',
-      seller: {
-        name: seller.name,
-        accountType: seller.accountType,
-        email: seller.email,
-        phone: seller.phone,
-        address: seller.address,
-        avatar: seller.avatar,
-      },
-    })
-    persistMarketplace(userListings.value, purchases.value, cart.value)
-  }
-
   function unlistItem(id) {
     const index = userListings.value.findIndex((x) => x.id === id)
     if (index === -1) return false
@@ -224,7 +203,6 @@ export const useMarketplaceStore = defineStore('marketplace', () => {
     setCategory,
     buy,
     listItem,
-    seedDemoListing,
     unlistItem,
     clearMarketplaceData,
     addToCart,

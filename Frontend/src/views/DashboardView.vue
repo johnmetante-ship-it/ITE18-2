@@ -8,8 +8,8 @@ const router = useRouter()
 
 const upcoming = computed(() =>
   store.booked
-    ? `${store.booked.destination} · ${store.booked.date} · ${store.booked.guests} · ${store.booked.activity} — Demo booking`
-    : 'No upcoming demo bookings yet. Explore a destination to begin.'
+    ? `${store.booked.destination} · ${store.booked.date} · ${store.booked.guests} · ${store.booked.activity}`
+    : 'No upcoming bookings yet. Explore a destination to begin.'
 )
 </script>
 
@@ -17,7 +17,7 @@ const upcoming = computed(() =>
   <div class="px-7 py-9 md:px-14">
     <div class="flex items-center justify-between">
       <div>
-        <p class="text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color: #6f9d10">My trip space · Demo</p>
+        <p class="text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color: #6f9d10">My trip space</p>
         <h2 class="mt-2 font-['Fraunces'] font-bold text-blue-950" style="font-size: 24px">Your Caraga itinerary</h2>
       </div>
       <button type="button" class="rounded-full border border-slate-200 p-2 text-blue-800" @click="router.push('/home')" aria-label="Back to home">
@@ -35,7 +35,7 @@ const upcoming = computed(() =>
         <div v-if="store.savedList.length" class="mt-4 space-y-2 text-sm text-slate-600">
           <div v-for="d in store.savedList" :key="d.id" class="dashboard-inner rounded-lg px-3 py-2">{{ d.name }}</div>
         </div>
-        <div v-else class="mt-4 text-sm text-slate-600">No saved destinations yet. Tap the heart on any sample listing.</div>
+        <div v-else class="mt-4 text-sm text-slate-600">No saved destinations yet. Tap the heart on a listing.</div>
       </section>
     </div>
 

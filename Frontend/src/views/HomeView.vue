@@ -48,7 +48,7 @@ function search() {
             </select>
           </div>
           <div>
-            <label for="date-search" class="sr-only">Choose demo date</label>
+            <label for="date-search" class="sr-only">Choose date</label>
             <input id="date-search" v-model="date" class="w-full rounded-xl bg-slate-100 px-4 py-3 text-sm text-slate-800" type="date">
           </div>
           <button class="rounded-xl px-5 py-3 font-extrabold" type="submit" style="background: #a8dc2f; color: #18202a">Explore destinations</button>
@@ -59,7 +59,7 @@ function search() {
     <section class="px-7 py-10 md:px-14">
       <div class="flex items-end justify-between gap-5">
         <div>
-          <p class="text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color: #6f9d10">Sample listings</p>
+          <p class="text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color: #6f9d10">Featured destinations</p>
           <h2 class="mt-2 font-['Fraunces'] font-bold text-blue-950" style="font-size: 24px">Made for slow, meaningful travel</h2>
         </div>
         <button type="button" class="text-sm font-bold text-blue-800 hover:underline" @click="router.push('/explore')">See all experiences</button>
@@ -71,7 +71,7 @@ function search() {
             <p class="text-xs font-extrabold uppercase text-lime-700" style="color: #6f9d10">{{ d.category }}</p>
             <h3 class="mt-1 font-bold text-lg">{{ d.name }}</h3>
             <p class="mt-2 text-sm text-slate-600">{{ d.overview }}</p>
-            <button type="button" class="mt-4 text-sm font-extrabold text-blue-800" @click="router.push(`/detail/${d.id}`)">View sample <span aria-hidden="true">→</span></button>
+            <button type="button" class="mt-4 text-sm font-extrabold text-blue-800" @click="router.push(`/detail/${d.id}`)">View details <span aria-hidden="true">→</span></button>
           </div>
         </article>
       </div>

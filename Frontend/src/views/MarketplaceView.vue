@@ -43,7 +43,7 @@ function addToCart(id) {
   <div class="px-7 py-9 md:px-14">
     <div class="flex items-start justify-between gap-4">
       <div>
-        <p class="text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color: #6f9d10">Marketplace · Demo</p>
+        <p class="text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color: #6f9d10">Local marketplace</p>
         <h2 class="mt-2 font-['Fraunces'] font-bold text-blue-950" style="font-size: 24px">Caraga farm &amp; craft goods</h2>
       </div>
       <div v-if="auth.isRegistered" class="flex shrink-0 items-center gap-2">
@@ -124,7 +124,7 @@ function addToCart(id) {
           <img :src="p.img" alt="" class="h-10 w-10 rounded-lg object-cover">
           <div class="min-w-0 flex-1">
             <p class="font-bold text-sm text-blue-950">{{ p.name }}</p>
-            <p class="text-xs text-slate-500">{{ p.seller.name }} · demo purchase</p>
+            <p class="text-xs text-slate-500">{{ p.seller.name }} · Purchase</p>
           </div>
           <span class="font-extrabold text-blue-900">₱{{ p.price }}</span>
         </div>
