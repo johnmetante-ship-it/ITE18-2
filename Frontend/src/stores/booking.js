@@ -39,6 +39,8 @@ export const useBookingStore = defineStore('booking', () => {
   }
 
   const mode = ref(detectDeviceMode())
+  const savedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem('agrisuroy.theme') : null
+  const theme = ref(savedTheme === 'dark' ? 'dark' : 'light')
   const currentId = ref(null)
   const activeFilter = ref('all')
   const searchQuery = ref('')
@@ -57,6 +59,15 @@ export const useBookingStore = defineStore('booking', () => {
 
   function refreshMode() {
     mode.value = detectDeviceMode()
+  }
+
+  function setTheme(nextTheme) {
+    theme.value = nextTheme === 'dark' ? 'dark' : 'light'
+    try { localStorage.setItem('agrisuroy.theme', theme.value) } catch { /* ignore */ }
+  }
+
+  function toggleTheme() {
+    setTheme(theme.value === 'dark' ? 'light' : 'dark')
   }
 
   function openDetail(id) {
@@ -155,5 +166,8 @@ export const useBookingStore = defineStore('booking', () => {
     reset,
     clearFilters,
     listPlace,
+    setTheme,
+    toggleTheme,
+    theme,
   }
 })

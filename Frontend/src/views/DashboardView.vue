@@ -25,15 +25,15 @@ const upcoming = computed(() =>
       </button>
     </div>
 
-    <div class="mt-7 grid gap-5 md:grid-cols-2">
-      <section class="rounded-2xl p-6" style="background: #ecfccb">
+    <div class="mt-7 grid items-stretch gap-5 md:grid-cols-2">
+      <section class="dashboard-card-lime flex min-h-[180px] flex-col rounded-2xl p-6">
         <h3 class="font-bold text-blue-950">Upcoming booking</h3>
-        <div class="mt-4 rounded-xl bg-white p-4 text-sm text-slate-600">{{ upcoming }}</div>
+        <div class="dashboard-inner mt-4 min-h-[76px] rounded-xl p-4 text-sm text-slate-600">{{ upcoming }}</div>
       </section>
-      <section class="rounded-2xl p-6" style="background: #eff6ff">
+      <section class="dashboard-card-blue flex min-h-[180px] flex-col rounded-2xl p-6">
         <h3 class="font-bold text-blue-950">Saved destinations</h3>
         <div v-if="store.savedList.length" class="mt-4 space-y-2 text-sm text-slate-600">
-          <div v-for="d in store.savedList" :key="d.id" class="rounded-lg bg-white px-3 py-2">{{ d.name }}</div>
+          <div v-for="d in store.savedList" :key="d.id" class="dashboard-inner rounded-lg px-3 py-2">{{ d.name }}</div>
         </div>
         <div v-else class="mt-4 text-sm text-slate-600">No saved destinations yet. Tap the heart on any sample listing.</div>
       </section>

@@ -72,6 +72,19 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .view-enter-from { opacity: 0; transform: translateY(10px); }
 .view-leave-to { opacity: 0; transform: translateY(-8px); }
 
+.dashboard-card-lime { background: #ecfccb; }
+.dashboard-card-blue { background: #eff6ff; }
+.dashboard-inner { background: #fff; }
+.dashboard-card-lime,
+.dashboard-card-blue {
+  min-height: 180px;
+}
+.dashboard-inner {
+  width: 100%;
+  min-height: 76px;
+  line-height: 1.6;
+}
+
 @media (max-width: 760px) {
   .hero-arc { border-radius: 0 0 60px 0; }
 
@@ -80,4 +93,159 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .mobile-bottom {
     padding-bottom: max(12px, env(safe-area-inset-bottom));
   }
+}
+
+.dark-theme body,
+.dark-theme .app-shell,
+.dark-theme .phone,
+.dark-theme .mobile-content {
+  color: #e5edf9;
+  background: #0f172a;
+}
+
+.dark-theme .web-page,
+.dark-theme .phone,
+.dark-theme .mobile-bottom,
+.dark-theme .bg-white,
+.dark-theme .bg-slate-50,
+.dark-theme .bg-slate-100 {
+  background-color: #172033 !important;
+}
+
+.dark-theme .text-blue-950,
+.dark-theme .text-blue-900,
+.dark-theme .text-slate-800,
+.dark-theme .text-slate-700,
+.dark-theme .text-slate-600,
+.dark-theme .text-slate-500,
+.dark-theme .text-slate-400 {
+  color: #dbe7f6 !important;
+}
+
+.dark-theme .text-slate-950,
+.dark-theme .text-slate-900,
+.dark-theme .text-slate-300,
+.dark-theme .text-slate-200,
+.dark-theme .text-blue-800,
+.dark-theme .text-blue-700,
+.dark-theme .text-lime-700,
+.dark-theme .text-lime-800,
+.dark-theme .text-lime-900,
+.dark-theme .text-neutral-600,
+.dark-theme .text-neutral-500,
+.dark-theme .text-gray-600,
+.dark-theme .text-gray-500 {
+  color: #dbe7f6 !important;
+}
+
+.dark-theme .text-white { color: #fff !important; }
+.dark-theme .text-red-700,
+.dark-theme .text-red-800,
+.dark-theme .text-red-900 { color: #fecaca !important; }
+.dark-theme .text-lime-700,
+.dark-theme .text-lime-800,
+.dark-theme .text-lime-900 { color: #bef264 !important; }
+
+.dark-theme .bg-lime-50,
+.dark-theme .bg-lime-100,
+.dark-theme .bg-lime-200,
+.dark-theme .bg-blue-50,
+.dark-theme .bg-blue-100,
+.dark-theme .bg-red-50,
+.dark-theme .bg-red-100,
+.dark-theme .bg-amber-50 {
+  background-color: #1e293b !important;
+}
+
+.dark-theme .bg-blue-800,
+.dark-theme .bg-blue-900,
+.dark-theme .bg-cobalt {
+  background-color: #3157c8 !important;
+}
+
+.dark-theme input::placeholder,
+.dark-theme textarea::placeholder {
+  color: #94a3b8;
+}
+
+.dark-theme .chip {
+  color: #dbe7f6;
+  border-color: #475569;
+}
+.dark-theme .chip.active {
+  color: #fff;
+  background: #3157c8;
+  border-color: #3157c8;
+}
+
+.dark-theme .border-slate-100,
+.dark-theme .border-slate-200,
+.dark-theme .border-blue-200,
+.dark-theme .border-lime-200 {
+  border-color: #334155 !important;
+}
+
+.dark-theme input,
+.dark-theme select,
+.dark-theme textarea {
+  color: #e5edf9;
+  background-color: #111827;
+  border-color: #334155;
+}
+
+.dark-theme .mobile-bottom { border-top-color: #334155; }
+.dark-theme .bottom-nav { color: #94a3b8; }
+.dark-theme .bottom-nav.active { color: #93b4ff; }
+
+.dark-theme .dashboard-card-lime,
+.dark-theme .dashboard-card-blue,
+.dark-theme .dashboard-inner {
+  background-color: #172033 !important;
+  border: 1px solid #334155;
+  color: #dbe7f6 !important;
+}
+
+.dark-theme .dashboard-card-lime h3,
+.dark-theme .dashboard-card-blue h3,
+.dark-theme .dashboard-inner,
+.dark-theme .dashboard-inner * {
+  color: #dbe7f6 !important;
+}
+
+body,
+.app-shell,
+.web-page,
+.phone,
+.mobile-content,
+.mobile-bottom,
+.bg-white,
+.bg-slate-50,
+.bg-slate-100,
+.bg-lime-50,
+.bg-lime-100,
+.bg-lime-200,
+.bg-blue-50,
+.bg-blue-100,
+.bg-red-50,
+.bg-red-100,
+button,
+input,
+select,
+textarea,
+.text-blue-950,
+.text-blue-900,
+.text-blue-800,
+.text-slate-950,
+.text-slate-900,
+.text-slate-800,
+.text-slate-700,
+.text-slate-600,
+.text-slate-500,
+.text-slate-400,
+.text-lime-700,
+.border-slate-100,
+.border-slate-200,
+.border-blue-200,
+.border-lime-200 {
+  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
 }

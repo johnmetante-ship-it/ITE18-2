@@ -307,7 +307,12 @@ onMounted(refresh)
               <p class="text-[10px] font-extrabold text-blue-800" style="color: #264ab3">BUGTECH CORP.</p>
               <h2 class="text-lg font-extrabold text-blue-950">AgriSuroy</h2>
             </div>
-            <button type="button" class="rounded-full border border-slate-200 px-3 py-2 text-xs font-extrabold text-blue-800" @click="guestGo('login')">Sign in</button>
+            <div class="flex items-center gap-2">
+              <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-slate-200 text-slate-600" :aria-label="store.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" @click="store.toggleTheme()">
+                <i :data-lucide="store.theme === 'dark' ? 'sun' : 'moon'" class="h-4 w-4"></i>
+              </button>
+              <button type="button" class="rounded-full border border-slate-200 px-3 py-2 text-xs font-extrabold text-blue-800" @click="guestGo('login')">Sign in</button>
+            </div>
           </div>
 
           <div v-show="guestView === 'landing'" class="px-5">
@@ -443,9 +448,14 @@ onMounted(refresh)
             <p class="text-[10px] font-extrabold text-blue-800" style="color: #264ab3">BUGTECH CORP.</p>
             <h2 class="text-lg font-extrabold text-blue-950">AgriSuroy</h2>
           </div>
-          <button type="button" class="rounded-full bg-lime-200 p-2 text-blue-900" @click="go('profile')" aria-label="Open profile">
-            <i data-lucide="user" class="w-4 h-4"></i>
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-slate-200 text-slate-600" :aria-label="store.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" @click="store.toggleTheme()">
+              <i :data-lucide="store.theme === 'dark' ? 'sun' : 'moon'" class="h-4 w-4"></i>
+            </button>
+            <button type="button" class="rounded-full bg-lime-200 p-2 text-blue-900" @click="go('profile')" aria-label="Open profile">
+              <i data-lucide="user" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
 
         <!-- HOME -->

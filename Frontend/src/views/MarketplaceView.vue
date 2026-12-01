@@ -30,11 +30,11 @@ function closeSeller() {
   sellerInfo.value = null
 }
 
-function buy(id) {
-  if (market.buy(id)) {
-    store.toast('Purchased! This is a demo order.')
+function addToCart(id) {
+  if (market.addToCart(id)) {
+    store.toast('Added to your cart')
   } else {
-    store.toast('That item is out of stock.')
+    store.toast('That item is unavailable or already at its stock limit.')
   }
 }
 </script>
@@ -46,13 +46,12 @@ function buy(id) {
         <p class="text-xs font-extrabold uppercase tracking-widest text-lime-700" style="color: #6f9d10">Marketplace · Demo</p>
         <h2 class="mt-2 font-['Fraunces'] font-bold text-blue-950" style="font-size: 24px">Caraga farm &amp; craft goods</h2>
       </div>
-      <button
-        v-if="auth.isRegistered"
-        type="button"
-        class="rounded-full px-5 py-2 text-sm font-extrabold"
-        style="background: #264ab3; color: #fff"
-        @click="router.push('/marketplace/list')"
-      >List an item</button>
+      <div v-if="auth.isRegistered" class="flex shrink-0 items-center gap-2">
+        <button type="button" class="rounded-full border border-slate-200 px-4 py-2 text-sm font-extrabold text-blue-800" @click="router.push('/cart')">
+          Cart <span v-if="market.cartCount" class="ml-1 inline-grid h-5 min-w-5 place-items-center rounded-full px-1 text-[10px] text-white" style="background:#264ab3">{{ market.cartCount }}</span>
+        </button>
+        <button type="button" class="rounded-full px-5 py-2 text-sm font-extrabold" style="background:#264ab3;color:#fff" @click="router.push('/marketplace/list')">List an item</button>
+      </div>
       <button
         v-else
         type="button"
@@ -100,8 +99,8 @@ function buy(id) {
               :class="item.stock > 0 ? '' : 'opacity-50 cursor-not-allowed'"
               style="background: #264ab3; color: #fff"
               :disabled="item.stock <= 0"
-              @click="buy(item.id)"
-            >Buy now</button>
+              @click="addToCart(item.id)"
+            >Add to cart</button>
             <button
               v-else
               type="button"

@@ -129,6 +129,14 @@ function deleteAccount() {
       </aside>
 
       <main class="min-w-0 space-y-3">
+        <section class="flex items-center justify-between gap-4 rounded-3xl border border-slate-100 bg-white p-4 shadow-sm">
+          <div>
+            <h3 class="font-['Fraunces'] font-bold text-blue-950" style="font-size:20px">Shopping cart</h3>
+            <p class="mt-1 text-sm text-slate-500">{{ market.cartCount }} item{{ market.cartCount === 1 ? '' : 's' }} · ₱{{ market.cartTotal }} total</p>
+          </div>
+          <button type="button" class="shrink-0 rounded-full border border-blue-200 px-4 py-2 text-sm font-extrabold text-blue-800" @click="router.push('/cart')">View cart</button>
+        </section>
+
         <section class="rounded-3xl border border-slate-100 bg-white p-4 shadow-sm">
           <div class="flex items-center justify-between gap-4">
             <div>

@@ -36,6 +36,10 @@ onUnmounted(() => {
 
 router.afterEach(refreshIcons)
 watch(() => store.mode, () => refreshIcons())
+watch(() => store.theme, (theme) => {
+  document.documentElement.classList.toggle('dark-theme', theme === 'dark')
+  refreshIcons()
+}, { immediate: true })
 </script>
 
 <template>
