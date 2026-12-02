@@ -11,7 +11,7 @@ const router = useRouter()
 const form = reactive({ name: '', category: 'Produce', price: '', stock: '', description: '', img: '' })
 const error = ref('')
 
-function submit() {
+async function submit() {
   if (!form.name.trim() || !form.price || !form.description.trim()) {
     error.value = 'Please provide a name, price, and description for your item.'
     return
@@ -21,7 +21,7 @@ function submit() {
     return
   }
   error.value = ''
-  market.listItem(form)
+  await market.listItem(form)
   store.toast('Your item is now listed!')
   router.push('/marketplace')
 }

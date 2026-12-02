@@ -11,7 +11,7 @@ const router = useRouter()
 const form = reactive({ name: '', email: '', password: '', phone: '', address: '', accountType: 'Personal' })
 const error = ref('')
 
-function submit() {
+async function submit() {
   if (!form.name.trim() || !form.email.trim() || !form.password) {
     error.value = 'Please fill in your name, email, and a password to continue.'
     return
@@ -21,7 +21,11 @@ function submit() {
     return
   }
   error.value = ''
-  auth.register({ name: form.name, email: form.email, password: form.password, phone: form.phone, address: form.address, accountType: form.accountType })
+  const result = await auth.register({ name: form.name, email: form.email, password: form.password, phone: form.phone, address: form.address, accountType: form.accountType })
+  if (!result.ok) {
+    error.value = result.message
+    return
+  }
   store.toast(`Welcome to AgriSuroy, ${form.name.trim().split(' ')[0]}!`)
   router.push('/home')
 }

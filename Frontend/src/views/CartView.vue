@@ -21,12 +21,12 @@ const isCheckoutConfirmed = ref(false)
 const checkoutError = ref('')
 const checkoutConfirmation = ref(false)
 
-function updateQuantity(id, event) {
-  market.setCartQuantity(id, event.target.value)
+async function updateQuantity(id, event) {
+  await market.setCartQuantity(id, event.target.value)
 }
 
-function remove(id) {
-  market.removeFromCart(id)
+async function remove(id) {
+  await market.removeFromCart(id)
   store.toast('Item removed from cart')
 }
 
@@ -39,12 +39,12 @@ function openCheckoutReview() {
   checkoutConfirmation.value = true
 }
 
-function confirmCheckout() {
+async function confirmCheckout() {
   if (!receiver.name.trim() || !receiver.phone.trim() || !receiver.address.trim()) {
     checkoutError.value = 'Receiver name, contact number, and address are required.'
     return
   }
-  if (market.checkoutCart(receiver)) {
+  if (await market.checkoutCart(receiver)) {
     checkoutConfirmation.value = false
     store.toast('Order placed successfully')
   }

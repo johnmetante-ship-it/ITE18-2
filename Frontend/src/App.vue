@@ -2,11 +2,13 @@
 import { onMounted, onUnmounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useBookingStore } from './stores/booking'
+import { useMarketplaceStore } from './stores/marketplace'
 import WebNav from './components/WebNav.vue'
 import MobileShell from './components/MobileShell.vue'
 import AppToast from './components/AppToast.vue'
 
 const store = useBookingStore()
+const marketplace = useMarketplaceStore()
 const router = useRouter()
 
 let modeMediaQuery = null
@@ -23,6 +25,8 @@ function refreshIcons() {
 onMounted(() => {
   refreshIcons()
   store.refreshMode()
+  store.loadDatabaseData() // Call the booking store database loader on app startup
+  marketplace.loadDatabaseData() // Load marketplace database data on app startup
 
   modeMediaQuery = window.matchMedia('(max-width: 760px)')
   modeMediaQuery.addEventListener('change', syncModeToViewport)

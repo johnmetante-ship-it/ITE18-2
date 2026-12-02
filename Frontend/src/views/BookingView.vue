@@ -12,19 +12,25 @@ const error = ref('')
 const summaryDate = () => form.date || 'Choose a date'
 const summaryGuests = () => form.guests || 'Choose guests'
 
-function submit() {
+async function submit() {
   if (!form.date || !form.guests || !form.activity || !form.name.trim() || !form.email.trim()) {
     error.value = 'Please complete each field to continue.'
     return
   }
   error.value = ''
-  store.confirmBooking({
-    date: form.date,
-    guests: form.guests,
-    activity: form.activity,
-    name: form.name.trim(),
-    destination: store.current.name,
-  })
+  try {
+    await store.confirmBooking({
+      date: form.date,
+      guests: form.guests,
+      activity: form.activity,
+      name: form.name.trim(),
+      email: form.email.trim(),
+      destination: store.current.name,
+    })
+  } catch (apiError) {
+    error.value = apiError.message
+    return
+  }
   router.push('/confirmation')
   store.toast('Booking prepared')
 }

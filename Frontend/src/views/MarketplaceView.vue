@@ -30,8 +30,8 @@ function closeSeller() {
   sellerInfo.value = null
 }
 
-function addToCart(id) {
-  if (market.addToCart(id)) {
+async function addToCart(id) {
+  if (await market.addToCart(id)) {
     store.toast('Added to your cart')
   } else {
     store.toast('That item is unavailable or already at its stock limit.')

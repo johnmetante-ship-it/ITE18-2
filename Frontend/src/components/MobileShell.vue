@@ -107,13 +107,13 @@ function unlist(id) {
   if (market.unlistItem(id)) store.toast('Item unlisted')
 }
 
-function submitListing() {
+async function submitListing() {
   if (!marketForm.name.trim() || !marketForm.price || !marketForm.description.trim()) {
     marketError.value = 'Please provide a name, price, and description for your item.'
     return
   }
   marketError.value = ''
-  market.listItem(marketForm)
+  await market.listItem(marketForm)
   view.value = 'market'
   store.toast('Your item is now listed!')
 }
@@ -129,24 +129,29 @@ function toggleSave() {
   store.toast(nowSaved ? 'Saved to your trip ideas' : 'Removed from saved destinations')
 }
 
-function submitBooking() {
+async function submitBooking() {
   if (!form.date || !form.guests || !form.activity || !form.name.trim() || !form.email.trim()) {
     error.value = 'Please complete each field to continue.'
     return
   }
   error.value = ''
-  store.confirmBooking({
-    date: form.date,
-    guests: form.guests,
-    activity: form.activity,
-    name: form.name.trim(),
-    destination: current.value.name,
-  })
+  try {
+    await store.confirmBooking({
+      date: form.date,
+      guests: form.guests,
+      activity: form.activity,
+      name: form.name.trim(),
+      destination: current.value.name,
+    })
+  } catch (apiError) {
+    error.value = apiError.message
+    return
+  }
   view.value = 'confirmation'
   store.toast('Booking prepared')
 }
 
-function submitRegister() {
+async function submitRegister() {
   if (!regForm.name.trim() || !regForm.email.trim() || !regForm.password) {
     authError.value = 'Please fill in your name, email, and a password to continue.'
     return
@@ -156,14 +161,18 @@ function submitRegister() {
     return
   }
   authError.value = ''
-  auth.register({ name: regForm.name, email: regForm.email, password: regForm.password, phone: regForm.phone, address: regForm.address, accountType: regForm.accountType })
+  const result = await auth.register({ name: regForm.name, email: regForm.email, password: regForm.password, phone: regForm.phone, address: regForm.address, accountType: regForm.accountType })
+  if (!result.ok) {
+    authError.value = result.message
+    return
+  }
   view.value = 'home'
   guestView.value = 'landing'
   store.toast(`Welcome to AgriSuroy, ${regForm.name.trim().split(' ')[0]}!`)
   refresh()
 }
 
-function submitLogin() {
+async function submitLogin() {
   if (!loginForm.email.trim() || !loginForm.password) {
     authError.value = 'Please enter your email address and password.'
     return
@@ -173,7 +182,7 @@ function submitLogin() {
     return
   }
 
-  const result = auth.login({ email: loginForm.email, password: loginForm.password })
+  const result = await auth.login({ email: loginForm.email, password: loginForm.password })
   if (!result.ok) {
     authError.value = result.message
     return
@@ -249,7 +258,7 @@ function confirmSignOut() {
   refresh()
 }
 
-function submitPlaceListing() {
+async function submitPlaceListing() {
   if (!placeForm.name.trim() || !placeForm.location.trim() || !placeForm.description.trim() || !placeForm.activities.trim() || !placeForm.includes.trim() || !placeForm.host.trim() || !placeForm.price) {
     placeError.value = 'Please complete all required listing information.'
     return
@@ -259,22 +268,26 @@ function submitPlaceListing() {
     return
   }
   placeError.value = ''
-  const place = store.listPlace(placeForm)
-  openDetail(place.id)
-  store.toast('Your place is now listed!')
+  try {
+    const place = await store.listPlace(placeForm)
+    openDetail(place.id)
+    store.toast('Your place is now listed!')
+  } catch (apiError) {
+    placeError.value = apiError.message
+  }
 }
 
-function addToCart(id) {
-  if (market.addToCart(id)) store.toast('Added to your cart')
+async function addToCart(id) {
+  if (await market.addToCart(id)) store.toast('Added to your cart')
   else store.toast('That item is unavailable or already at its stock limit.')
 }
 
-function updateCartQuantity(id, event) {
-  market.setCartQuantity(id, event.target.value)
+async function updateCartQuantity(id, event) {
+  await market.setCartQuantity(id, event.target.value)
 }
 
-function removeFromCart(id) {
-  if (market.removeFromCart(id)) store.toast('Item removed from cart')
+async function removeFromCart(id) {
+  if (await market.removeFromCart(id)) store.toast('Item removed from cart')
 }
 
 function checkoutCart() {
@@ -290,7 +303,7 @@ function openMobileCheckoutReview() {
   mobileCheckoutReview.value = true
 }
 
-function confirmMobileCheckout() {
+async function confirmMobileCheckout() {
   if (!mobileReceiver.name.trim() || !mobileReceiver.phone.trim() || !mobileReceiver.address.trim()) {
     mobileCheckoutError.value = 'Receiver name, contact number, and address are required.'
     return
@@ -959,7 +972,7 @@ onMounted(refresh)
         <!-- LIST PLACE -->
         <div v-show="view === 'list-place'" class="px-5">
           <button type="button" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800" @click="goBack('explore')">
-            <i data-lucide="arrow-left" class="h-4 w-4"></i>Back to explore
+            <i data-lucide="arrow-left" class="h-4 h-4"></i>Back to explore
           </button>
           <p class="mt-4 text-xs font-extrabold uppercase tracking-widest" style="color:#6f9d10">Create a listing</p>
           <h2 class="mt-1 font-['Fraunces'] text-2xl font-bold text-blue-950">List a place</h2>

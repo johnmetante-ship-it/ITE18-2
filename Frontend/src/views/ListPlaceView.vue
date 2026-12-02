@@ -19,7 +19,7 @@ const form = reactive({
 })
 const error = ref('')
 
-function submit() {
+async function submit() {
   if (!form.name.trim() || !form.location.trim() || !form.description.trim() || !form.activities.trim() || !form.includes.trim() || !form.host.trim() || !form.price) {
     error.value = 'Please complete all required listing information.'
     return
@@ -29,9 +29,13 @@ function submit() {
     return
   }
 
-  const place = store.listPlace(form)
-  store.toast('Your place is now listed!')
-  router.push(`/detail/${place.id}`)
+  try {
+    const place = await store.listPlace(form)
+    store.toast('Your place is now listed!')
+    router.push(`/detail/${place.id}`)
+  } catch (apiError) {
+    error.value = apiError.message
+  }
 }
 </script>
 

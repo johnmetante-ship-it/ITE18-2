@@ -11,7 +11,7 @@ const router = useRouter()
 const form = reactive({ email: '', password: '' })
 const error = ref('')
 
-function submit() {
+async function submit() {
   if (!form.email.trim() || !form.password) {
     error.value = 'Please enter your email address and password.'
     return
@@ -21,7 +21,7 @@ function submit() {
     return
   }
 
-  const result = auth.login({ email: form.email, password: form.password })
+  const result = await auth.login({ email: form.email, password: form.password })
   if (!result.ok) {
     error.value = result.message
     return

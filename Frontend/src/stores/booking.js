@@ -1,10 +1,9 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { useAuthStore } from './auth'
+import { api, getToken } from '../api'
 
 export const useBookingStore = defineStore('booking', () => {
-  const PLACE_STORAGE_KEY = 'agrisuroy.placeListings'
-
   const seedDestinations = [
     { id: 'mayapay', name: 'Mount Mayapay', category: 'Adventure', img: 'https://images.pexels.com/photos/12029295/pexels-photo-12029295.jpeg?auto=compress&cs=tinysrgb&w=800', overview: 'A 675-meter mountain east of Butuan City with wide views over the Agusan Valley. Its name is linked to the ancient Majapahit Empire that once influenced the region.', activities: 'Viewpoint hike · Sunrise trek', includes: 'Local guide, welcome snack, shared stories', host: 'Hosted by local trek guides in Butuan City.', price: 'from ₱450 / guest' },
     { id: 'bood', name: 'Bood Promontory Eco Park', category: 'Nature', img: 'https://images.pexels.com/photos/27138224/pexels-photo-27138224.jpeg?auto=compress&cs=tinysrgb&w=800', overview: 'A historic wooded hill in Barangay Pinamanculan believed to be where Magellan\'s men celebrated the first Catholic Mass on Philippine soil in 1521, overlooking Butuan Bay and the Masao River.', activities: 'Heritage walk · Tree park stroll', includes: 'Local guide, park entry, welcome snack', host: 'Managed by the Butuan City local government.', price: 'from ₱200 / guest' },
@@ -14,11 +13,7 @@ export const useBookingStore = defineStore('booking', () => {
     { id: 'palagsing', name: 'Palagsing & Unaw Food Trail', category: 'Food', img: 'https://images.pexels.com/photos/36499543/pexels-photo-36499543.jpeg?auto=compress&cs=tinysrgb&w=800', overview: 'Taste palagsing — a chewy delicacy of lumbiya (sago) starch, young coconut, and brown sugar wrapped in banana leaves — and other unaw-based treats in old Banza, Butuan.', activities: 'Food tasting · Market walk', includes: 'Food guide, tasting portions, market stories', host: 'Hosted by Banza food makers in Butuan.', price: 'from ₱350 / guest' },
   ]
 
-  let persistedPlaces = []
-  try {
-    persistedPlaces = JSON.parse(localStorage.getItem(PLACE_STORAGE_KEY)) || []
-  } catch { /* storage may be unavailable */ }
-  const destinations = ref([...persistedPlaces, ...seedDestinations])
+  const destinations = ref([...seedDestinations])
 
   const detailImages = {
     main: 'https://images.pexels.com/photos/12029295/pexels-photo-12029295.jpeg?auto=compress&cs=tinysrgb&w=1280',
@@ -78,15 +73,95 @@ export const useBookingStore = defineStore('booking', () => {
     return saved.value.has(id)
   }
 
-  function toggleSave(id) {
-    const next = new Set(saved.value)
-    if (next.has(id)) next.delete(id)
-    else next.add(id)
-    saved.value = next
+  async function toggleSave(id) {
+    if (!getToken()) return
+    const numericId = parseInt(String(id).replace(/\D/g, ''), 10)
+    if (!numericId) return
+
+    try {
+      const response = await api.toggleSaved(numericId)
+      saved.value = new Set(response.destinations.map((destination) => String(destination.id)))
+    } catch (error) {
+      toast(error.message)
+    }
   }
 
-  function confirmBooking(data) {
-    booked.value = { ...data }
+  async function confirmBooking(data) {
+    if (!getToken()) {
+      booked.value = { ...data }
+      return
+    }
+
+    const destinationId = parseInt(String(current.value.id).replace(/\D/g, ''), 10)
+    if (!destinationId) return
+
+    try {
+      await api.storeBooking({
+        destinationId,
+        date: data.date,
+        guests: data.guests,
+        activity: data.activity,
+        name: data.name,
+        email: data.email,
+      })
+      booked.value = { ...data }
+    } catch (error) {
+      throw error
+    }
+  }
+
+  async function loadDatabaseData() {
+    if (!getToken()) return
+
+    try {
+      const [destinationResponse, savedResponse, bookingResponse] = await Promise.all([
+        api.destinations(),
+        api.saved(),
+        api.bookings(),
+      ])
+
+      if (destinationResponse.destinations?.length) {
+        destinations.value = destinationResponse.destinations.map((destination) => {
+          const id = String(destination.id)
+          return {
+            ...destination,
+            id,
+            img: destination.img || destination.image_url || seedDestinations[0].img,
+            price: typeof destination.price === 'string' ? destination.price : `from ₱${Number(destination.price) || 0} / guest`,
+          }
+        })
+      }
+
+      saved.value = new Set(savedResponse.destinations.map((destination) => String(destination.id)))
+
+      if (bookingResponse.bookings?.length) {
+        const latest = bookingResponse.bookings[0]
+        booked.value = {
+          destination: latest.destination?.name || 'Destination',
+          date: latest.date ? String(latest.date).slice(0, 10) : '',
+          guests: latest.guests,
+          activity: latest.activity,
+        }
+      }
+    } catch (error) {
+      console.warn('Could not load database data:', error.message)
+    }
+  }
+
+  async function listPlace(data) {
+    if (!getToken()) throw new Error('Sign in to list a place.')
+
+    const response = await api.storeDestination(data)
+    const destination = response.destination
+    const place = {
+      ...destination,
+      id: String(destination.id),
+      img: destination.image_url || data.img || seedDestinations[0].img,
+      overview: destination.overview,
+      price: `from ₱${Number(destination.price) || 0} / guest`,
+    }
+    destinations.value.unshift(place)
+    return place
   }
 
   function toast(msg) {
@@ -111,37 +186,6 @@ export const useBookingStore = defineStore('booking', () => {
     activeFilter.value = 'all'
     searchQuery.value = ''
     searchActivity.value = ''
-  }
-
-  function listPlace(data) {
-    const auth = useAuthStore()
-    const u = auth.user || {}
-    const place = {
-      id: 'place-' + Date.now(),
-      name: String(data.name || '').trim(),
-      category: data.category || 'Nature',
-      location: String(data.location || '').trim(),
-      img: String(data.img || '').trim() || 'https://images.pexels.com/photos/27138224/pexels-photo-27138224.jpeg?auto=compress&cs=tinysrgb&w=800',
-      overview: String(data.description || '').trim(),
-      activities: String(data.activities || '').trim(),
-      includes: String(data.includes || '').trim(),
-      host: String(data.host || '').trim(),
-      price: `from ₱${Number(data.price) || 0} / guest`,
-      owner: {
-        name: u.name || 'You',
-        accountType: u.accountType || 'Personal',
-        email: u.email || '',
-        phone: u.phone || '',
-        address: u.address || '',
-        avatar: u.avatar || '',
-      },
-    }
-
-    const existingPersisted = destinations.value.filter((d) => d.id.startsWith('place-'))
-    const nextPersisted = [place, ...existingPersisted]
-    try { localStorage.setItem(PLACE_STORAGE_KEY, JSON.stringify(nextPersisted)) } catch { /* ignore */ }
-    destinations.value.unshift(place)
-    return place
   }
 
   return {
@@ -171,5 +215,6 @@ export const useBookingStore = defineStore('booking', () => {
     setTheme,
     toggleTheme,
     theme,
+    loadDatabaseData,
   }
 })
