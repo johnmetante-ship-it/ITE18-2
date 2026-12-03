@@ -3,15 +3,49 @@ import { onMounted, onUnmounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useBookingStore } from './stores/booking'
 import { useMarketplaceStore } from './stores/marketplace'
+import { useAuthStore } from './stores/auth'
 import WebNav from './components/WebNav.vue'
 import MobileShell from './components/MobileShell.vue'
 import AppToast from './components/AppToast.vue'
 
 const store = useBookingStore()
 const marketplace = useMarketplaceStore()
+const auth = useAuthStore()
 const router = useRouter()
 
 let modeMediaQuery = null
+let syncTimer = null
+
+function syncAccountData() {
+  auth.refreshFromStorage()
+  clearTimeout(syncTimer)
+  syncTimer = setTimeout(async () => {
+    if (!auth.isRegistered) {
+      store.reset()
+      await marketplace.clearMarketplaceData()
+      return
+    }
+
+    await Promise.all([
+      store.loadDatabaseData(),
+      marketplace.loadDatabaseData(),
+    ])
+  }, 50)
+}
+
+function handleStorageSync(event) {
+  if (event.key === 'agrisuroy.token' || event.key === 'agrisuroy.user' || event.key === 'agrisuroy.data-sync') {
+    syncAccountData()
+  }
+}
+
+function handleDataChanged() {
+  syncAccountData()
+}
+
+function handleWindowFocus() {
+  syncAccountData()
+}
 
 function syncModeToViewport() {
   store.refreshMode()
@@ -31,14 +65,22 @@ onMounted(() => {
   modeMediaQuery = window.matchMedia('(max-width: 760px)')
   modeMediaQuery.addEventListener('change', syncModeToViewport)
   window.addEventListener('resize', syncModeToViewport)
+  window.addEventListener('storage', handleStorageSync)
+  window.addEventListener('agrisuroy:data-changed', handleDataChanged)
+  window.addEventListener('focus', handleWindowFocus)
 })
 
 onUnmounted(() => {
+  clearTimeout(syncTimer)
   modeMediaQuery?.removeEventListener('change', syncModeToViewport)
   window.removeEventListener('resize', syncModeToViewport)
+  window.removeEventListener('storage', handleStorageSync)
+  window.removeEventListener('agrisuroy:data-changed', handleDataChanged)
+  window.removeEventListener('focus', handleWindowFocus)
 })
 
 router.afterEach(refreshIcons)
+watch(() => auth.user?.id, () => syncAccountData())
 watch(() => store.mode, () => refreshIcons())
 watch(() => store.theme, (theme) => {
   document.documentElement.classList.toggle('dark-theme', theme === 'dark')

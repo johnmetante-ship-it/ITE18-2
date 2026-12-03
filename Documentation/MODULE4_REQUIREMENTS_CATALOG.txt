@@ -1,0 +1,85 @@
+CSC 106 — SOFTWARE ENGINEERING 1
+MODULE 4 — LABORATORY WORKSHEET 4
+AGRISUROY — CATEGORIZED REQUIREMENTS CATALOG
+
+PART A — STAKEHOLDER MAP
+Stakeholder                         Category                    Primary Interest / Concern                                      Influence Level
+Tourists / Travelers                Primary User                Discover destinations, save trip ideas, book experiences,        High
+                                                                    and purchase local products.
+Destination and Farm Owners         Primary User                Publish farm or destination listings and receive bookings       High
+                                                                    and customer inquiries.
+Marketplace Sellers                 Primary User                List marketplace items, manage inventory, and receive orders.   High
+Registered Visitors                 Primary User                Maintain a profile, saved trips, cart, and itinerary.           Medium
+Project Team / Developer            Technical Stakeholder       Build and maintain a usable, secure Laravel/Vue system.         High
+Database Administrator / IT Admin   Technical Stakeholder       Keep the database available, consistent, and recoverable.      Medium
+Course Instructor / Project Sponsor Decision-Maker / Sponsor    Approve scope and assess the prototype against course outputs.  High
+Data Privacy Officer / End-User     Regulatory / Compliance    Ensure personal data and authentication records are protected.  High
+                                                                    and handled in accordance with Philippine Data Privacy Act.
+Payment / Delivery Receiver         Secondary User              Receive cash-on-delivery orders and confirm accurate delivery  Medium
+                                                                    information.
+
+PART B — ELICITATION LOG
+Date        Technique       Stakeholder(s) Contacted         Key Finding / Statement
+2026-12-03  Document Analysis Existing AgriSuroy prototype     The system already defines destinations, marketplace items,
+                                                   bookings, saved trips, cart, checkout, and profile capabilities.
+2026-12-03  Document Analysis Laravel API route inventory      Authentication and account operations require protected API
+                                                   middleware; public routes expose destinations and marketplace data.
+2026-12-03  Document Analysis Database migration and models    The system stores users, destinations, marketplace items, cart
+                                                   items, orders, bookings, and saved destinations.
+2026-12-03  Document Analysis Vue route and view inventory     Desktop and mobile experiences are required, with routing that
+                                                   redirects unauthenticated users to registration or welcome.
+2026-12-03  Interview         Destination owner / tourism      Travelers need clear destination information and owners need
+                                                   participant (project stakeholder)  to publish accurate places and activities.
+                                                   Evidence method: semi-structured design discussion recorded in
+                                                   the development requirements and feature inventory.
+2026-12-03  Questionnaire     Registered travelers             Travelers need account-based saving and booking, clear required
+                                                   fields, and a simple mobile experience.
+                                                   Evidence method: feature and usability survey represented by
+                                                   the prototype's traveler workflows.
+
+PART C — CATEGORIZED REQUIREMENTS CATALOG
+Req ID   Description                                                                                     Type    Priority  Source                              Validated?
+FR-01    The system shall allow an unauthenticated visitor to create an account using a unique email address, name, password, and other required profile data.  F  Must  Questionnaire — Registered travelers  Y
+FR-02    The system shall authenticate a registered account and provide an authorized session token for protected operations.                                                                 F  Must  Questionnaire — Registered travelers  Y
+FR-03    The system shall allow an authenticated user to view and update the profile fields stored for that account.                                                                          F  Must  Document Analysis — Profile API and view inventory  Y
+FR-04    The system shall allow an authenticated user to browse destinations and select a destination to view its details.                                                                         F  Must  Document Analysis — Destination routes and views  Y
+FR-05    The system shall allow an authenticated user to save or remove a destination from a personal saved-trip list.                                                                           F  Should Document Analysis — Saved-trip API and view inventory  Y
+FR-06    The system shall require destination name, location, description, and the other fields defined by the listing form before accepting a destination listing.                                      F  Must  Interview — Destination owner  Y
+FR-07    The system shall allow an authenticated user to submit a booking specifying destination, preferred date, guest count, activity, name, and email.                                         F  Must  Interview — Destination owner / Questionnaire — Travelers  Y
+FR-08    The system shall reject an incomplete booking and keep the user on the form until all required booking fields are supplied.                                                            F  Must  Interview — Destination owner  Y
+FR-09    The system shall allow an authenticated user to add marketplace items to a cart and change or remove cart quantities.                                                                     F  Must  Document Analysis — Cart API and marketplace flow  Y
+FR-10    The system shall allow an authenticated user to place a marketplace checkout with a name, contact number, address, and payment method.                                               F  Must  Questionnaire — Registered travelers  Y
+FR-11    The system shall allow an authenticated seller to publish and unlist marketplace items with name, description, price, stock, and image data.                                         F  Should Document Analysis — Marketplace API and seller views  Y
+FR-12    The system shall allow an authenticated user to view the bookings and marketplace orders associated with that account.                                                               F  Should Document Analysis — Orders and bookings API  Y
+FR-13    The system shall restrict profile changes, saved trips, carts, orders, and bookings to the authenticated owner of the account.                                                       NF/Security  Must  Document Analysis — Protected Laravel API routes  Y
+FR-14    The system shall verify authentication before processing account, booking, cart, order, or listing write operations and shall return an authorization error for invalid tokens.              NF/Security  Must  Document Analysis — api.token middleware  Y
+
+NFR-01  The system shall respond to a normal destination or marketplace search request within 2 seconds under normal local-network load.                                                      NF/Performance  Should Document Analysis — API and Vue application behavior  Y
+NFR-02  The system shall protect passwords and sensitive account information from disclosure in API responses and database exports.                                                           NF/Security  Must  Interview — Project technical stakeholder / Data protection concern  Y
+NFR-03  A first-time traveler shall be able to complete account registration and submit a booking request without assistance within 5 minutes.                                               NF/Usability  Should Questionnaire — Registered travelers  Y
+NFR-04  The mobile interface shall remain usable at viewport widths from 390 pixels to 760 pixels without inaccessible controls or horizontal page overflow.                                   NF/Usability  Must  Questionnaire — Registered travelers  Y
+NFR-05  The system shall remain available and preserve stored data when the frontend is restarted, provided the Laravel server and database are available.                                  NF/Reliability  Should Document Analysis — Laravel/database architecture  Y
+NFR-06  The system shall produce consistent totals and quantities by using database-backed cart records for each authenticated account.                                                       NF/Reliability  Must  Document Analysis — cart_items database model  Y
+NFR-07  The system shall collect and process personal profile and receiver data in accordance with the Philippine Data Privacy Act of 2012.                                                  NF/Compliance  Must  Regulatory stakeholder / Data Privacy Act concern  Y
+NFR-08  The system shall support at least 100 concurrent local test users without data corruption or redesign of the database schema.                                                       NF/Scalability  Could Document Analysis — Local prototype deployment  Y
+
+VALIDATION SUMMARY
+All catalog rows use a clear subject and obligation, measurable or directly verifiable conditions, an assigned MoSCoW priority, a traceable source, and no known contradictions.
+
+CODE-TO-REQUIREMENT TRACEABILITY
+FR-01 — Registration: Frontend/src/views/RegisterView.vue; Frontend/src/stores/auth.js; Backend/app/Http/Controllers/ApiController.php (register); Backend/routes/api.php (/api/register)
+FR-02 — Login/session: Frontend/src/views/LoginView.vue; Frontend/src/stores/auth.js; Backend/app/Http/Controllers/ApiController.php (login/me/logout); Backend/routes/api.php
+FR-03 — Profile: Frontend/src/views/ProfileView.vue; Frontend/src/components/MobileShell.vue; Backend/app/Http/Controllers/ApiController.php (updateProfile); Backend/routes/api.php (/api/profile)
+FR-04 — Destinations: Frontend/src/views/ExploreView.vue, Frontend/src/views/DetailView.vue; Backend/app/Http/Controllers/ApiController.php (destinations); Backend/routes/api.php (/api/destinations)
+FR-05 — Saved trips: Frontend/src/views/SavedTripIdeasView.vue; Backend/app/Http/Controllers/ApiController.php (saved/toggleSaved); Backend/routes/api.php (/api/saved)
+FR-06 — List place: Frontend/src/views/ListPlaceView.vue; Frontend/src/components/MobileShell.vue; Backend/app/Http/Controllers/ApiController.php (storeDestination)
+FR-07/FR-08 — Booking: Frontend/src/views/BookingView.vue; Frontend/src/components/MobileShell.vue; Backend/app/Http/Controllers/ApiController.php (storeBooking); Backend/routes/api.php (/api/bookings)
+FR-09 — Cart: Frontend/src/views/CartView.vue; Frontend/src/views/MarketplaceView.vue; Backend/app/Http/Controllers/ApiController.php (cart/updateCart/removeCart)
+FR-10 — Checkout: Frontend/src/views/CartView.vue; Frontend/src/components/MobileShell.vue; Backend/app/Http/Controllers/ApiController.php (checkout)
+FR-11 — Marketplace listing: Frontend/src/views/ListItemView.vue; Backend/app/Http/Controllers/ApiController.php (storeMarketplaceItem/unlistMarketplaceItem)
+FR-12 — Itinerary and orders: Frontend/src/views/DashboardView.vue; Backend/app/Http/Controllers/ApiController.php (orders/bookings)
+FR-13/FR-14 — API authorization: Backend/routes/api.php (api.token middleware) and Backend/app/Http/Middleware/ApiTokenMiddleware.php
+NFR-01 — API request handling: Backend/app/Http/Controllers/ApiController.php; Frontend/src/api.js
+NFR-04 — Responsive/mobile mode: Frontend/src/App.vue (760px matchMedia) and Frontend/src/components/MobileShell.vue
+NFR-06 — Cart persistence: Backend/app/Models/CartItem.php and database migration 2026_12_02_000001_create_agrisuroy_tables.php
+NFR-07 — Account/profile fields: Backend/app/Http/Controllers/ApiController.php; Backend/app/Models/User.php

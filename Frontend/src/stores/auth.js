@@ -87,5 +87,17 @@ export const useAuthStore = defineStore('auth', () => {
     try { localStorage.removeItem(STORAGE_KEY) } catch { /* ignore */ }
   }
 
-  return { user, isRegistered, register, login, updateProfile, logout, deleteAccount }
+  function refreshFromStorage() {
+    const storedUser = loadUser()
+    const token = getToken()
+
+    if (!storedUser || !token) {
+      user.value = null
+      return
+    }
+
+    user.value = storedUser
+  }
+
+  return { user, isRegistered, register, login, updateProfile, logout, deleteAccount, refreshFromStorage }
 })

@@ -9,6 +9,17 @@ export function setToken(token) {
   else localStorage.removeItem('agrisuroy.token')
 }
 
+export function notifyDataChanged() {
+  const timestamp = String(Date.now())
+  try {
+    localStorage.setItem('agrisuroy.data-sync', timestamp)
+  } catch { /* storage may be unavailable */ }
+
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('agrisuroy:data-changed'))
+  }
+}
+
 async function apiRequest(path, options = {}) {
   const token = getToken()
   const headers = {
@@ -28,6 +39,9 @@ async function apiRequest(path, options = {}) {
       || 'The request could not be completed.'
     throw new Error(message)
   }
+
+  const method = (options.method || 'GET').toUpperCase()
+  if (method !== 'GET') notifyDataChanged()
 
   return payload
 }

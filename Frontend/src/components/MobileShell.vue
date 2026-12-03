@@ -787,7 +787,7 @@ onMounted(refresh)
             </div>
             <p v-if="error" class="rounded-xl bg-red-50 p-3 text-sm text-red-700" role="alert">{{ error }}</p>
 
-            <aside class="rounded-2xl p-4" style="background: #eff6ff">
+            <aside class="booking-summary rounded-2xl p-4">
               <h3 class="font-bold text-blue-950">Booking summary</h3>
               <dl class="mt-3 space-y-2 text-sm text-slate-600">
                 <div class="flex justify-between gap-4"><dt>Destination</dt><dd class="font-bold text-right">{{ current.name }}</dd></div>
@@ -1056,7 +1056,7 @@ onMounted(refresh)
     </div>
 
     <nav v-show="isPrimary && auth.isRegistered" class="mobile-bottom" aria-label="Mobile app navigation">
-      <button
+           <button
         v-for="t in tabs"
         :key="t.key"
         class="bottom-nav grid place-items-center gap-1 text-[10px] font-bold"

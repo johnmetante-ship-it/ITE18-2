@@ -82,7 +82,7 @@ function backToDestination() {
         <p v-if="error" class="rounded-xl bg-red-50 p-3 text-sm text-red-700" role="alert">{{ error }}</p>
       </div>
 
-      <aside class="h-fit rounded-2xl p-5" style="background: #eff6ff">
+      <aside class="booking-summary h-fit rounded-2xl p-5">
         <h3 class="font-bold text-blue-950">Booking summary</h3>
         <dl class="mt-4 space-y-3 text-sm text-slate-600">
           <div class="flex justify-between gap-4"><dt>Destination</dt><dd class="font-bold text-right">{{ store.current.name }}</dd></div>

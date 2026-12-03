@@ -290,3 +290,13 @@ textarea,
 .dark-theme .heart-button { background: #1e293b; }
 .dark-theme .heart-button:hover { background: #334155; border-color: #93b4ff; }
 .dark-theme .heart-button.saved { color: #f87171 !important; border-color: #f87171; }
+
+.booking-summary {
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+}
+
+.dark-theme .booking-summary {
+  background: #172033 !important;
+  border-color: #334155 !important;
+}
