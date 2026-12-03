@@ -110,7 +110,21 @@ class ApiController extends Controller
     public function destinations(): JsonResponse
     {
         $destinations = Destination::with('owner')->latest()->get()->map(function ($destination) {
-            $data = $destination->toArray();
+            $data = [
+                'id' => $destination->id,
+                'owner_id' => $destination->owner_id,
+                'name' => $destination->name,
+                'category' => $destination->category,
+                'location' => $destination->location,
+                'image_url' => $destination->image_url,
+                'overview' => $destination->overview,
+                'activities' => $destination->activities,
+                'includes' => $destination->includes,
+                'host' => $destination->host,
+                'price' => $destination->price,
+                'created_at' => $destination->created_at,
+                'updated_at' => $destination->updated_at,
+            ];
             $data['img'] = $destination->image_url;
             $data['owner'] = $destination->owner ? [
                 'name' => $destination->owner->name,
@@ -222,7 +236,11 @@ class ApiController extends Controller
             'quantity' => ['required', 'integer', 'min:1'],
         ]);
         $itemId = (int) preg_replace('/\D/', '', $data['itemId']);
-        $item = MarketplaceItem::findOrFail($itemId);
+        abort_if($itemId < 1, 422, 'Invalid marketplace item.');
+
+        $item = MarketplaceItem::lockForUpdate()->findOrFail($itemId);
+        abort_if($item->stock < 1, 422, 'This item is out of stock.');
+
         $quantity = min($data['quantity'], $item->stock);
 
         CartItem::updateOrCreate(
@@ -248,13 +266,20 @@ class ApiController extends Controller
         ]);
 
         $result = DB::transaction(function () use ($request, $data) {
-            $lines = CartItem::with('item')->where('user_id', $request->user()->id)->lockForUpdate()->get();
+            $lines = CartItem::where('user_id', $request->user()->id)->lockForUpdate()->get();
             abort_if($lines->isEmpty(), 422, 'Cart is empty.');
+
+            $items = MarketplaceItem::whereIn('id', $lines->pluck('marketplace_item_id')->filter()->unique())
+                ->lockForUpdate()
+                ->get()
+                ->keyBy('id');
 
             $total = 0;
             foreach ($lines as $line) {
-                abort_if($line->quantity > $line->item->stock, 422, 'One or more items are out of stock.');
-                $total += (float) $line->item->price * $line->quantity;
+                $item = $items->get($line->marketplace_item_id);
+                abort_if(! $item, 422, 'One or more items are no longer available.');
+                abort_if($line->quantity > $item->stock, 422, 'One or more items are out of stock.');
+                $total += (float) $item->price * $line->quantity;
             }
 
             $order = Order::create([
@@ -268,14 +293,15 @@ class ApiController extends Controller
             ]);
 
             foreach ($lines as $line) {
+                $item = $items->get($line->marketplace_item_id);
                 OrderItem::create([
                     'order_id' => $order->id,
                     'marketplace_item_id' => $line->marketplace_item_id,
-                    'name' => $line->item->name,
-                    'price' => $line->item->price,
+                    'name' => $item->name,
+                    'price' => $item->price,
                     'quantity' => $line->quantity,
                 ]);
-                $line->item->decrement('stock', $line->quantity);
+                $item->decrement('stock', $line->quantity);
             }
 
             CartItem::where('user_id', $request->user()->id)->delete();
@@ -311,7 +337,7 @@ class ApiController extends Controller
     {
         $data = $request->validate([
             'destinationId' => ['required', 'integer', 'exists:destinations,id'],
-            'date' => ['required', 'date'],
+            'date' => ['required', 'date', 'after_or_equal:today'],
             'guests' => ['required', 'string', 'max:30'],
             'activity' => ['required', 'string', 'max:255'],
             'name' => ['required', 'string', 'max:255'],

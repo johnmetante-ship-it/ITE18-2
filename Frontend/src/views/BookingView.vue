@@ -9,6 +9,8 @@ const router = useRouter()
 const form = reactive({ date: '', guests: '', activity: '', name: '', email: '' })
 const error = ref('')
 
+const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+
 const summaryDate = () => form.date || 'Choose a date'
 const summaryGuests = () => form.guests || 'Choose guests'
 
@@ -53,7 +55,7 @@ function backToDestination() {
       <div class="space-y-4">
         <div>
           <label class="mb-2 block font-bold text-sm" for="booking-date">Preferred date</label>
-          <input id="booking-date" v-model="form.date" type="date" class="w-full rounded-xl border border-slate-200 px-4 py-3">
+          <input id="booking-date" v-model="form.date" type="date" class="w-full rounded-xl border border-slate-200 px-4 py-3" :min="today">
         </div>
         <div>
           <label class="mb-2 block font-bold text-sm" for="guests">Guest count</label>

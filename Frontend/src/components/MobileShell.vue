@@ -141,6 +141,7 @@ async function submitBooking() {
       guests: form.guests,
       activity: form.activity,
       name: form.name.trim(),
+      email: form.email.trim(),
       destination: current.value.name,
     })
   } catch (apiError) {
@@ -308,12 +309,16 @@ async function confirmMobileCheckout() {
     mobileCheckoutError.value = 'Receiver name, contact number, and address are required.'
     return
   }
-  if (market.checkoutCart(mobileReceiver)) {
+  if (await market.checkoutCart(mobileReceiver)) {
     mobileCheckoutReview.value = false
     view.value = 'market'
     store.toast('Order placed successfully')
+  } else {
+    mobileCheckoutError.value = 'Could not place the order. Please check your cart and try again.'
   }
 }
+
+const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 
 onMounted(refresh)
 </script>
@@ -552,7 +557,7 @@ onMounted(refresh)
                 <img :src="line.img" :alt="line.name" class="h-20 w-20 shrink-0 rounded-xl object-cover">
                 <div class="min-w-0">
                   <h3 class="text-sm font-bold text-blue-950">{{ line.name }}</h3>
-                  <p class="mt-1 text-xs font-bold text-slate-500">Seller: {{ line.seller.name }}</p>
+                  <p class="mt-1 text-xs font-bold text-slate-500">Seller: {{ line.seller?.name || 'Unknown seller' }}</p>
                   <p class="mt-2 font-extrabold text-blue-900">₱{{ line.price * line.quantity }}</p>
                 </div>
               </div>
@@ -756,7 +761,7 @@ onMounted(refresh)
           <form class="mt-5 space-y-4" @submit.prevent="submitBooking">
             <div>
               <label class="mb-2 block font-bold text-sm" for="m-date">Preferred date</label>
-              <input id="m-date" v-model="form.date" type="date" class="w-full rounded-xl border border-slate-200 px-4 py-3">
+              <input id="m-date" v-model="form.date" type="date" :min="today" class="w-full rounded-xl border border-slate-200 px-4 py-3">
             </div>
             <div>
               <label class="mb-2 block font-bold text-sm" for="m-guests">Guest count</label>

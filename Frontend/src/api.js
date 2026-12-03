@@ -1,4 +1,4 @@
-const API_BASE = '/api'
+const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '')
 
 export function getToken() {
   return localStorage.getItem('agrisuroy.token') || ''
@@ -43,6 +43,8 @@ export const api = {
   storeDestination: (data) => apiRequest('/destinations', { method: 'POST', body: JSON.stringify(data) }),
   marketplace: () => apiRequest('/marketplace'),
   storeMarketplaceItem: (data) => apiRequest('/marketplace', { method: 'POST', body: JSON.stringify(data) }),
+  myMarketplaceItems: () => apiRequest('/marketplace/my'),
+  unlistMarketplaceItem: (itemId) => apiRequest(`/marketplace/${String(itemId).replace(/\D/g, '')}`, { method: 'DELETE' }),
   cart: () => apiRequest('/cart'),
   updateCart: (itemId, quantity) => apiRequest('/cart', { method: 'PUT', body: JSON.stringify({ itemId, quantity }) }),
   removeCart: (itemId) => apiRequest(`/cart/${String(itemId).replace(/\D/g, '')}`, { method: 'DELETE' }),

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,13 +16,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $seller = User::factory()->create([
-            'name' => 'AgriSuroy Co-op',
-            'email' => 'agrisuroy@gmail.com',
-            'phone' => '+63 917 000 1001',
-            'address' => 'Butuan City, Agusan del Norte',
-            'account_type' => 'Group / Organization',
-        ]);
+        $sellerWasMissing = ! User::where('email', 'agrisuroy@gmail.com')->exists();
+
+        $seller = User::updateOrCreate(
+            ['email' => 'agrisuroy@gmail.com'],
+            [
+                'name' => 'AgriSuroy Co-op',
+                'phone' => '+63 917 000 1001',
+                'address' => 'Butuan City, Agusan del Norte',
+                'account_type' => 'Group / Organization',
+                ...($sellerWasMissing ? ['password' => Hash::make('password')] : []),
+            ]
+        );
 
         $destinations = [
             ['Mount Mayapay', 'Adventure', 'A 675-meter mountain east of Butuan City with wide views over the Agusan Valley.', 'Viewpoint hike · Sunrise trek', 'Local guide, welcome snack, shared stories', 'Hosted by local trek guides in Butuan City.', 450, 'https://images.pexels.com/photos/12029295/pexels-photo-12029295.jpeg?auto=compress&cs=tinysrgb&w=800'],
@@ -33,7 +39,7 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($destinations as [$name, $category, $overview, $activities, $includes, $host, $price, $image]) {
-            \App\Models\Destination::create(['owner_id' => $seller->id, 'name' => $name, 'category' => $category, 'image_url' => $image, 'overview' => $overview, 'activities' => $activities, 'includes' => $includes, 'host' => $host, 'price' => $price]);
+            \App\Models\Destination::updateOrCreate(['owner_id' => $seller->id, 'name' => $name], ['category' => $category, 'image_url' => $image, 'overview' => $overview, 'activities' => $activities, 'includes' => $includes, 'host' => $host, 'price' => $price]);
         }
 
         $items = [
@@ -46,7 +52,7 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($items as [$name, $category, $price, $stock, $description, $image]) {
-            \App\Models\MarketplaceItem::create(['seller_id' => $seller->id, 'name' => $name, 'category' => $category, 'price' => $price, 'stock' => $stock, 'description' => $description, 'image_url' => $image]);
+            \App\Models\MarketplaceItem::updateOrCreate(['seller_id' => $seller->id, 'name' => $name], ['category' => $category, 'price' => $price, 'stock' => $stock, 'description' => $description, 'image_url' => $image]);
         }
     }
 }

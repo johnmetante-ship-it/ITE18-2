@@ -110,12 +110,17 @@ for /f "delims=" %%N in ('"!MYSQL!" -u root -N -e "SELECT COUNT(*) FROM ite18_we
 for /f "delims=" %%N in ('"!MYSQL!" -u root -N -e "SELECT COUNT(*) FROM ite18_webapp2.marketplace_items;" 2^>nul') do set "ITEM_COUNT=%%N"
 
 if "!DESTINATION_COUNT!"=="0" (
-    echo Seeding destination data...
+    echo Seeding missing destination data...
     "!PHP!" artisan db:seed --class=DatabaseSeeder --force
 )
 
-if not "!ITEM_COUNT!"=="0" (
-    echo Marketplace data already exists.
+if "!ITEM_COUNT!"=="0" (
+    echo Seeding missing marketplace data...
+    "!PHP!" artisan db:seed --class=DatabaseSeeder --force
+)
+
+if not "!DESTINATION_COUNT!"=="0" if not "!ITEM_COUNT!"=="0" (
+    echo Destination and marketplace data already exists.
 )
 
 REM ---- Start Laravel API server ----

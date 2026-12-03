@@ -77,7 +77,7 @@ function backToMarketplace() {
             <img :src="line.img" :alt="line.name" class="h-24 w-24 shrink-0 rounded-2xl object-cover">
             <div class="min-w-0 flex-1">
               <h2 class="font-bold text-blue-950">{{ line.name }}</h2>
-              <p class="mt-1 text-xs font-bold text-slate-500">Seller: {{ line.seller.name }}</p>
+              <p class="mt-1 text-xs font-bold text-slate-500">Seller: {{ line.seller?.name || 'Unknown seller' }}</p>
               <div class="mt-4 flex flex-wrap items-center gap-3">
                 <span class="text-xs font-bold text-slate-600">Quantity</span>
                 <div class="cart-quantity-control" :aria-label="`Quantity for ${line.name}`">

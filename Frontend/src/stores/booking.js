@@ -111,14 +111,8 @@ export const useBookingStore = defineStore('booking', () => {
   }
 
   async function loadDatabaseData() {
-    if (!getToken()) return
-
     try {
-      const [destinationResponse, savedResponse, bookingResponse] = await Promise.all([
-        api.destinations(),
-        api.saved(),
-        api.bookings(),
-      ])
+      const destinationResponse = await api.destinations()
 
       if (destinationResponse.destinations?.length) {
         destinations.value = destinationResponse.destinations.map((destination) => {
@@ -131,6 +125,13 @@ export const useBookingStore = defineStore('booking', () => {
           }
         })
       }
+
+      if (!getToken()) return
+
+      const [savedResponse, bookingResponse] = await Promise.all([
+        api.saved(),
+        api.bookings(),
+      ])
 
       saved.value = new Set(savedResponse.destinations.map((destination) => String(destination.id)))
 
